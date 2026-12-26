@@ -1,20 +1,22 @@
-# Ellipsoids Beat the Ball at Almost Every Dirichlet Eigenvalue Sum up to Any Large Cutoff in 3D and Higher
+# Drums with the Best Tone Averages Become Round, yet in 3D and Higher Ellipsoids Beat the Ball at Almost Every Eigenvalue Sum
 
 **Author:** Dave Goel ([ORCID 0009-0008-7568-1943](https://orcid.org/0009-0008-7568-1943))  
-**Version:** `v1` (2026-12-26)  
+**Version:** `v2` (2026-12-26)  
 **Permanent record:** https://mathpreprints.org/QHQMS.ZRJGD  
-**Preprint (Zenodo, v1):** https://doi.org/10.5281/zenodo.25651652  
+**Preprint (Zenodo, v2):** https://doi.org/10.5281/zenodo.25666509  
 **All versions (Zenodo):** https://doi.org/10.5281/zenodo.25651651
 
 ## Abstract
 
-Among all domains of a fixed volume, those with the smallest sum of the first n Dirichlet eigenvalues approach a ball as n → ∞. We prove that in dimensions three and higher the ball itself is nevertheless beaten at almost every rank n. More precisely, in dimension d ≥ 3, for each large N a single ellipsoid of the same volume as the unit ball has a smaller sum of the first n eigenvalues than the ball for all but O(N^(2/d)) of the indices n ≤ N. A second choice of ellipsoid gives a gain of at least c_ε N^(1-2/d) at all but εN indices in [N, 2N], for each fixed 0 < ε < 1 and sufficiently large N. On a positive proportion of each large energy interval [L, 2L], an ellipsoid depending on the energy has a larger order-one Riesz mean than the ball, and this mean initially decreases under volume-preserving mean curvature flow. All these ellipsoids tend to the ball. In dimension two, a perturbation of the disk decreases the sum of the first ten eigenvalues even though the tenth and eleventh eigenvalues stay separated. These examples disprove the comparison with the ball and the monotonicity along the flow asserted by Alexa (arXiv:2512.08966v4). The classical Berezin-Li-Yau inequality is not affected.
+Which drums of a given volume have the best averages of tones? Here a drum is an open set, its tones are the Dirichlet eigenvalues of the Laplacian, and the averages are Riesz means: the sum, over all eigenvalues below a given energy, of a fixed power of the difference between that energy and the eigenvalue. In dimension d ≥ 2, for each power from 19/20 inclusive to one exclusive, we obtain two terms of the high-energy expansion of the supremum over all open sets of volume one, and we express the second coefficient as a limit of cell formulas. Sets whose Riesz mean falls short of the supremum by less in order than the second term approach a ball in measure up to translation. The expansion and convergence extend to every order strictly above the critical order for the sharp semiclassical bound. Yet in dimension d ≥ 3, for each sufficiently large N a single ellipsoid of the same volume as the ball has a smaller sum of the first n eigenvalues for all but O(N^(2/d)) ranks n ≤ N. In these same dimensions, on a positive fraction of each large energy interval [L, 2L], an ellipsoid depending on the energy has a larger order-one Riesz mean than the ball, and this mean initially decreases under volume-preserving mean curvature flow. In the plane a perturbation of the disk lowers the sum of the first ten eigenvalues. These examples disprove the comparison and monotonicity assertions of Alexa (arXiv:2512.08966v4).
 
 ## Contents
 
-- `paper/ellipsoids_beat_ball_eigenvalue_sums_v1.pdf`: the paper (v1, 10 pages).
-- `paper/ellipsoids_beat_ball_eigenvalue_sums_v1.tex`: its LaTeX source.
+- `paper/ellipsoids_beat_ball_eigenvalue_sums_v2.pdf`: the paper (v2, 23 pages).
+- `paper/ellipsoids_beat_ball_eigenvalue_sums_v2.tex`: its LaTeX source.
 - `SHA256SUMS`: checksums of the files.
+
+Earlier versions remain available at their tags.
 
 ## License
 
@@ -25,7 +27,7 @@ Among all domains of a fixed volume, those with the smallest sum of the first n 
 
 Independent RFC 3161 and OpenTimestamps (Bitcoin blockchain) cryptographic timestamp proofs for each public release:
 
-- **`v1`** — [`timestamps/v1/TIMESTAMP_PROOF.md`](timestamps/v1/TIMESTAMP_PROOF.md) | signed manifest [`timestamps/v1/SHA256SUMS.txt`](timestamps/v1/SHA256SUMS.txt) (3 files: PDF, TeX source, source archive) | RFC 3161 (DigiCert): `2026-12-26 09:05:19 UTC` (verified) | Bitcoin (OpenTimestamps): **Confirmed in Bitcoin block #981672** (`2026-12-26 09:56:17 UTC`)
+- **`v1`** — [`timestamps/v1/TIMESTAMP_PROOF.md`](https://github.com/david44hello/paper_ellipsoids_beat_ball_eigenvalue_sums/blob/main/timestamps/v1/TIMESTAMP_PROOF.md) | signed manifest [`timestamps/v1/SHA256SUMS.txt`](https://github.com/david44hello/paper_ellipsoids_beat_ball_eigenvalue_sums/blob/main/timestamps/v1/SHA256SUMS.txt) (3 files: PDF, TeX source, source archive) | RFC 3161 (DigiCert): `2026-12-26 09:05:19 UTC` (verified) | Bitcoin (OpenTimestamps): **Confirmed in Bitcoin block #981672** (`2026-12-26 09:56:17 UTC`)
 
 Each proof certifies its own signed `timestamps/<version>/SHA256SUMS.txt` manifest (distinct from any repository root `SHA256SUMS` file), listing the exact files covered by that release timestamp.
 

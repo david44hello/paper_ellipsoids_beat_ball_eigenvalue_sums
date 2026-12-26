@@ -1,0 +1,1646 @@
+
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,booktabs,enumitem}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{xcolor,eso-pic}
+\definecolor{slatenavy}{HTML}{4A607A}
+\AddToShipoutPictureBG{\AtPageLowerLeft{\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{11mm}){\color{slatenavy}\rule{1.3mm}{1.3mm}}\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{\dimexpr\paperheight-12.3mm\relax}){\color{slatenavy}\rule{1.3mm}{1.3mm}}}}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black,hypertexnames=false]{hyperref}
+\emergencystretch=1.5em
+\raggedbottom
+\hypersetup{
+  pdftitle={Drums with the Best Tone Averages Become Round, yet in 3D and Higher Ellipsoids Beat the Ball at Almost Every Eigenvalue Sum},
+  pdfauthor={Dave Goel}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\makeatletter\renewcommand{\paragraph}{\@startsection{paragraph}{4}{0pt}{0.6\baselineskip}{-0.6em}{\normalfont\itshape}}\makeatother
+
+\title[Spectral optimization and the ball]{Drums with the Best Tone Averages Become Round, yet in 3D and Higher Ellipsoids Beat the Ball at Almost Every Eigenvalue Sum}
+\author{Dave Goel}
+\subjclass[2020]{Primary 35P15; Secondary 35P20, 49Q10, 53E10}
+\keywords{Dirichlet eigenvalues, eigenvalue sums, Riesz means, shape optimization, ball, ellipsoids, volume-preserving mean curvature flow, Berezin--Li--Yau inequality, two-term spectral asymptotics, heat trace, sets of finite perimeter}
+
+\newcommand{\Rd}{\mathbb R^d}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\av}{\operatorname{avg}}
+
+\begin{document}
+
+\maketitle
+
+\begin{center}
+\vspace{-1.2\baselineskip}
+\footnotesize $\vphantom{1}$\href{https://doi.org/10.5281/zenodo.25651652}{December 26, 2026, 09:05 UTC}\footnotemark[1] \textperiodcentered{} \href{https://mathpreprints.org/QHQMS.ZRJGD}{mathpreprints.org/QHQMS.ZRJGD}
+\end{center}
+\vspace{0.5\baselineskip}
+
+\begin{abstract}
+Which drums of a given volume have the best averages of tones? Here a drum is an open set, its tones are the Dirichlet eigenvalues of the Laplacian, and the averages are Riesz means: the sum, over all eigenvalues below a given energy, of a fixed power of the difference between that energy and the eigenvalue. In dimension $d\ge2$, for each power from $19/20$ inclusive to one exclusive, we obtain two terms of the high-energy expansion of the supremum over all open sets of volume one, and we express the second coefficient as a limit of cell formulas. Sets whose Riesz mean falls short of the supremum by less in order than the second term approach a ball in measure up to translation. The expansion and convergence extend to every order strictly above the critical order for the sharp semiclassical bound. Yet in dimension $d\ge3$, for each sufficiently large $N$ a single ellipsoid of the same volume as the ball has a smaller sum of the first $n$ eigenvalues for all but $O(N^{2/d})$ ranks $n\le N$. In these same dimensions, on a positive fraction of each large energy interval $[L,2L]$, an ellipsoid depending on the energy has a larger order-one Riesz mean than the ball, and this mean initially decreases under volume-preserving mean curvature flow. In the plane a perturbation of the disk lowers the sum of the first ten eigenvalues. These examples disprove the comparison and monotonicity assertions of Alexa (arXiv:2512.08966v4).\footnotemark[2]
+\end{abstract}
+\footnotetext[1]{\raggedright Public chronology (UTC; \href{https://mathpreprints.org/QHQMS.ZRJGD}{mathpreprints.org/QHQMS.ZRJGD} and \href{https://github.com/david44hello/paper_ellipsoids_beat_ball_eigenvalue_sums/tree/main/timestamps}{timestamp proofs}):
+\begin{itemize}[leftmargin=1.05em,topsep=0.5pt,itemsep=0.2pt,parsep=0pt]\raggedright
+\item \textbf{2026-12-26, 09:05 UTC} --- v1: \href{https://doi.org/10.5281/zenodo.25651652}{doi:10.5281/zenodo.25651652} (latest \href{https://doi.org/10.5281/zenodo.25651651}{25651651}) \textperiodcentered{} \href{https://github.com/david44hello/paper_ellipsoids_beat_ball_eigenvalue_sums/tree/v1}{GitHub v1}
+\item \textbf{2026-12-26, 20:18 UTC} --- v2: \href{https://doi.org/10.5281/zenodo.25666509}{doi:10.5281/zenodo.25666509} \textperiodcentered{} \href{https://github.com/david44hello/paper_ellipsoids_beat_ball_eigenvalue_sums/tree/v2}{GitHub v2}
+\end{itemize}}
+\footnotetext[2]{Lean formalization forthcoming.}
+\setcounter{footnote}{2}
+
+\section{Introduction}
+
+\noindent\textbf{The two comparisons.}
+At fixed volume the ball plays two different roles. One question asks where nearly optimal sets converge as the energy grows. The other asks whether the ball itself wins at a specified rank. For the Dirichlet eigenvalues of a set $U$, write $S_n(U)$ for the sum of the first $n$ and set $S_0(U)=0$. With $x_+=\max(x,0)$, the order-one Riesz mean at energy $E>0$ satisfies the identity
+\[
+ \sum_j (E-\lambda_j(U))_+=\max_{n\ge0}\{nE-S_n(U)\}.
+\]
+Indeed the successive increments on the right are $E-\lambda_j(U)$ in nonincreasing order. An improvement at a particular rank need not improve the maximum at a given energy.
+
+\smallskip
+\noindent\emph{Main result.}
+Fix $d\ge2$ and $19/20\le\gamma<1$, and for each energy $E$ let $U_E$ be an open set of volume one. If the sum of $(E-\lambda_j(U_E))_+^\gamma$ falls short of its supremum over all open sets of volume one by $o(E^{\gamma+(d-1)/2})$ as $E\to\infty$, then the sets $U_E$ converge in measure to a ball after translation. In dimension $d\ge3$, for each sufficiently large $N$ there is an equal-volume ellipsoid with strictly smaller $S_n$ than the ball for all but $O(N^{2/d})$ ranks $1\le n\le N$. These ellipsoids themselves converge to the ball.
+
+\smallskip
+The finite-rank assertion follows from Theorem~\ref{th:rank} below. The high-energy assertion and the expansion of the supremum are in Theorem~\ref{J:th:main}, with the extension in Theorem~\ref{J:th:critical}. Theorem~\ref{J:th:blocks} shows that in every sufficiently large initial range of ranks, a positive fraction of individual eigenvalues exceed the Weyl predictions evaluated at ranks increased by nearly the full second term of the ball's counting law in magnitude. The fraction may depend on the chosen tolerance and the dimension. Corollary~\ref{J:cor:stable} compares the eigenvalues with those of the ball itself when the set differs from every translate of the equal-volume ball by at least a fixed fraction of its volume.
+
+Sections~1--6 use a ball $B$ of radius one. Sections~7--13 treat high-energy optimization. There $B$ has volume one, $\lambda$ denotes energy in the optimization problem, $\nu=d/2$, $X(U)$ is the Riesz deficit at energy one and $D(U)$ is the expected heat loss at an exponential time of mean one. Each comparison is invariant under a common change of scale, since dilation by $a>0$ multiplies eigenvalues by $a^{-2}$ and $R_\gamma(aU,E)=a^{-2\gamma}R_\gamma(U,a^2 E)$.
+
+
+Among all domains of a given volume, which one has the smallest sum of its first $n$ Dirichlet eigenvalues? For large $n$ the best shapes are close to a ball \cite{Asym}. We show that in dimension three and higher the ball itself is nevertheless beaten at almost every rank $n$, by ellipsoids as close to it as we like.
+
+The reason is visible at $n=2$. The second eigenvalue of the ball has multiplicity $d$. Stretch the ball slightly along one axis and keep its volume. This splits the $d$ equal eigenvalues, and the lowest of them decreases to first order in the deformation, while the first eigenvalue changes only to second order. So the sum of the first two eigenvalues decreases. In dimension $d\ge3$ the same happens at every rank $n$ that cuts through a group of equal eigenvalues of the ball. The number of distinct groups through rank $N$ grows at most as a constant times $N^{2/d}$, so almost every rank cuts through one. The work is to make a single ellipsoid serve almost all ranks up to $N$ at once.
+
+Write $B$ for the unit ball in $\mathbb R^d$, $d\ge2$. For a smooth bounded domain $D$, let $\lambda_j(D)$ be the Dirichlet eigenvalues of $-\Delta$ in nondecreasing order with multiplicities. Put
+\[
+ S_n(D)=\sum_{j=1}^n\lambda_j(D),\qquad
+ R_\gamma(D,E)=\sum_j(E-\lambda_j(D))_+^\gamma,\qquad
+ x_+=\max(x,0),
+\]
+where $n$ is a positive integer and $\gamma,E>0$.
+Fix the volume $|B|$. As $n$ tends to infinity, minimizing shapes for $S_n$ approach a ball in measure up to translations. The analogous statement holds for maximizing $R_\gamma$ at large energy for $\gamma\ge1$. See \cite[Theorems~1.2 and 1.3]{Asym} for general open sets and \cite[Theorem~1.1]{FL} for Riesz means on convex sets. Sections~7--13 treat orders below one. In Sections~2--6 we ask how often an ellipsoid close to the ball can do strictly better than the ball itself.
+
+Let $\mathcal H$ be the sum of the principal curvatures, positive on a sphere, and $\overline{\mathcal H}$ its surface average. At a regular energy $E$, meaning $E$ is outside the spectrum of the domain in question, let $\dot R_\gamma(D,E)$ be the first variation in outward normal velocity $\overline{\mathcal H}-\mathcal H$, holding $E$ fixed. This is the initial derivative under volume-preserving mean curvature flow. The claims about the derivative use only this instantaneous velocity. Put
+\[
+ H=\operatorname{diag}(1,-1/(d-1),\ldots,-1/(d-1)),\qquad D_t=\exp(tH)B .
+\]
+All $D_t$ have the same volume as $B$.
+
+\begin{theorem}\label{th:rank}
+Suppose $d\ge3$. There are positive constants $a,c,C$ depending only on $d$ such that for every sufficiently large integer $N$, taking $t=a/N$ gives
+\[
+ S_n(B)-S_n(D_t)\ge c\,\lambda_n(B)/N
+\]
+for all but at most $C N^{2/d}$ integers $1\le n\le N$.
+For each $0<\epsilon<1$ there are positive $a_\epsilon,c_\epsilon$ depending only on $d,\epsilon$ such that, for all sufficiently large $N$, taking $t=a_\epsilon N^{-2/d}$ gives
+\[
+ S_n(B)-S_n(D_t)\ge c_\epsilon N^{1-2/d}
+\]
+for all but at most $\epsilon N$ integers in $[N,2N]$.
+\end{theorem}
+
+\begin{theorem}\label{th:energy}
+Suppose $d\ge3$. There are positive dimensional constants $c,C$ such that for every sufficiently large $L$ there is a measurable set of length at least $cL$ in $[L,2L]$ with the following property. At each energy $E$ of the set, for some $0<t\le C L^{-1/2}$, the energy is regular for $B$ and $D_t$ and
+\begin{equation}\label{eq:gain}
+ R_1(D_t,E)-R_1(B,E)\ge c L^{d/2-1},\qquad
+ \dot R_1(D_t,E)\le -c L^{d/2-1}.
+\end{equation}
+One may use a single $t$ on a set of length at least $cL/\log L$.
+\end{theorem}
+
+The stated lower bounds for the gains are of lower order than the boundary scale in the asymptotic optimization results. Our argument exploits the splitting of angular eigenspaces, a familiar distinction between individual eigenvalues and complete clusters in stability questions near the ball \cite[Theorem~1.3 and Proposition~6.1]{BLNP}. We use trial spaces throughout the proof of Theorem~\ref{th:energy}. No bound on the distance between different angular spectra is required.
+
+Theorem~\ref{th:rank} contradicts the equal-volume ball comparison in \cite[Theorem~6.1, (85)]{Alexa}. Theorem~\ref{th:energy} contradicts the order-one Riesz comparison in \cite[(3), (84)]{Alexa} and gives the opposite sign to the curvature correlation in \cite[Proposition~5.3, (68)]{Alexa}. The regularity in Theorem~\ref{th:energy} refers to the initial ellipsoid and the ball. Its derivative estimate concerns the initial velocity alone. Below we also treat the second eigenvalue in all dimensions, extend the obstruction to higher Riesz orders, and give a disk example at a fixed energy in a gap. The disk example in particular contradicts the monotonicity in \cite[Theorem~1.1]{Alexa} even with the active rank fixed throughout the smooth convex evolution. These counterexamples concern the comparison with the ball. In Theorem~\ref{th:energy} the ellipsoids vary with the energy band, so this argument does not test the domain-dependent threshold in \cite[Proposition~5.1, (56)]{Alexa}. The classical Berezin--Li--Yau inequality remains valid, and nothing here speaks against P\'olya's conjecture. The convergence of nearly optimal shapes to a ball is not in question either, and Theorem~\ref{J:th:main} proves a case of it.
+
+\section{Variations and trial spaces}
+
+We recall the formulas we use. At a smooth domain the first changes of an eigenvalue $\lambda$ in a smooth deformation of outward normal speed $V$ are given by the eigenvalues of the matrix
+\begin{equation}\label{eq:hadamard}
+ -\int_{\partial D} V\,\partial_\nu u_i\,\overline{\partial_\nu u_j}\,dS
+\end{equation}
+on an orthonormal basis of its eigenspace, where $\nu$ is the exterior unit normal. Indeed, pull the mass and energy forms back by the deforming diffeomorphism. They depend smoothly on the parameter on the fixed space $H^1_0(D)$. For an isolated cluster the spectral subspace has a smooth orthonormal frame after pullback. For example integrate $(zM-A)^{-1}M$ on a positively oriented enclosing contour with factor $(2\pi i)^{-1}$, where $M,A$ are the mass and energy operators from the form space to its dual, then project the initial basis and normalize the Gram matrix. Invertibility on the contour follows from the spectral theorem at zero and persists by the Neumann series. Differentiating the energy matrix in this frame at zero gives the form derivative minus $\lambda$ times the mass derivative on the eigenspace, by differentiated orthonormality. On a real mode $u$ the result for an ambient velocity field $X$ is
+\[
+ \int_D (\operatorname{div}X)(|\nabla u|^2-\lambda u^2)
+               -2\nabla u\cdot DX\nabla u .
+\]
+Integrate by parts using $-\Delta u=\lambda u$ and $\nabla u=\nu\partial_\nu u$ on the wall to obtain \eqref{eq:hadamard} by polarization. Taking $X=x$ gives the Rellich identity
+$\int_{\partial D}(x\cdot\nu)|\partial_\nu u|^2\,dS=2\lambda$ for normalized modes. At regular energies each Riesz sum is smooth locally by taking traces of smooth functions of the finite cluster matrices. The same form calculation gives smooth dependence on a small smooth boundary graph, using its extension in a fixed collar.
+
+For the ellipsoids the pulled-back Dirichlet form has constant matrix $\exp(-2tH)$ and unchanged mass. For any finite orthonormal set of transported trial modes the sum of their energies bounds $S_n(D_t)$ from above if there are $n$ trials. The sum of $E$ minus these energies bounds $R_1(D_t,E)$ from below for any number of trials. Both assertions follow by expansion in the eigenbasis, since the weights on each eigenvalue are between zero and one and add to the number of trials.
+
+We also record the velocity comparison used below. At the unit sphere the ellipsoid speed is $Y(\theta)=\theta\cdot H\theta$, a spherical harmonic of degree two. For a normal variation $Y$ of the unit sphere the first change of curvature is $-(\Delta_{\partial B}+d-1)Y$. This follows by differentiating the metric and second fundamental form of the radial graph, with variations $2Yg$ and $Yg-\nabla^2_{\partial B}Y$, respectively, for the sphere metric $g$. In particular for the ellipsoids the curvature change is $(d+1)Y$, with zero average. Thus at $D_t$ the flow velocity is $-(d+1)t$ times the normal component of the ellipsoid velocity up to $O(t^2)$ in every fixed smooth norm.
+
+\section{Angular blocks and eigenvalue sums}
+
+Throughout this and the next section $d\ge3$ and constants depend only on $d$ unless specified. We give the details of the uniform angular estimate because a splitting argument at each fixed cluster alone need not provide a useful gain at high rank.
+
+Group the ball modes by angular degree $\ell$ and radial index $q$, and order the blocks by eigenvalue, breaking hypothetical ties arbitrarily. A block has dimension $m_\ell=\dim\mathcal H_\ell(\mathbb S^{d-1})$ and eigenvalue $\lambda$. Here $\mathcal H_\ell(\mathbb S^{d-1})$ denotes the space of spherical harmonics of degree $\ell$. Take radial indices starting at one and use zero extensions. In a normalized separated mode with unit spherical factor $Y$, the fraction of kinetic energy in the first coordinate is $\int\theta_1^2|Y(\theta)|^2\,d\theta$, since its Fourier transform has the same angular factor. Alternatively, the Rellich identity and \eqref{eq:hadamard} give the same fraction by stretching only the first coordinate. Hence the energy after unitary transport to $D_t$ has expansion
+\[
+ e_Y(t)=\lambda\big(1-2t a_Y+O(t^2)\big),\qquad
+ a_Y=\int\frac{d\cdot(\theta_1)^2-1}{d-1}|Y(\theta)|^2\,d\theta ,
+\]
+where the error is uniform by the diagonal formula for the pulled-back form. In each complete block $\sum_Y a_Y=0$ by rotation invariance and $|a_Y|\le1$.
+
+There is a dimensional constant $\alpha>0$ such that each block with $\ell\ge1$ admits an orthonormal basis in which at least $\alpha m_\ell$ entries have $a_Y\ge\alpha$, and at least $\alpha m_\ell$ have $a_Y\le-\alpha$. To see this take the spherical basis separated around the first axis, with degrees $0\le j\le\ell$ in the last $d-1$ variables. Each $j$ occurs with multiplicity $\dim\mathcal H_j(\mathbb S^{d-2})$. Indeed for each homogeneous harmonic polynomial $P_j$ in the last variables start with $x_1^{\ell-j}P_j(x')$ and add successive terms proportional to
+$x_1^{\ell-j-2i}|x'|^{2i}P_j(x')$. The harmonic equation determines these since the transverse Laplacian factor is $2i(2j+d-3+2i)$ for $i\ge1$. Orthogonality follows by the transverse sphere and the dimensions sum correctly by the usual difference of binomial coefficients for harmonic polynomials.
+
+For $j>0$ the angular gradient energy of $Y$ is $\ell(\ell+d-2)$. Keeping just its transverse spherical derivatives, with metric factor $(1-\theta_1^2)^{-1}$, gives
+\[
+ \ell(\ell+d-2)\ge j(j+d-3)\int\frac{|Y|^2}{1-\theta_1^2}\,d\theta .
+\]
+Jensen therefore bounds the first coordinate fraction by $1-j(j+d-3)/(\ell(\ell+d-2))$. Choose $j\ge(1-\delta)\ell$ for sufficiently small fixed $\delta$ and $\ell$ large. This makes the fraction at most $1/(2d)$ and accounts for a fixed positive fraction of the basis since the multiplicities are comparable to $(1+j)^{d-3}$. At the finitely many remaining degrees the choice $j=\ell$ has fraction $1/(2\ell+d)$ by the beta integral. This proves the negative part claim. Zero sum and boundedness then give the positive part with a smaller common constant.
+
+\begin{proof}[Proof of Theorem~\ref{th:rank}]
+
+At a partial block with $h$ of its $m_\ell$ entries needed, take the $h$ largest $a_Y$. Their sum is at least $c\min(h,m_\ell-h)$ by concavity of the partial sums and the positive mass bound. Transport this subspace and all earlier blocks to $D_t$. The sum of their form values bounds the first $n$ eigenvalue sum from above by the variational principle. Thus, writing $r=\min(h,m_\ell-h)$,
+\[
+ S_n(B)-S_n(D_t)\ge 2c t\lambda r-Ct^2 n\lambda,\qquad 0<t\le1.
+\]
+When $r>0$ and $n\le N$, taking $t=a/N$ with a sufficiently small dimensional constant $a>0$ makes this at least a fixed positive multiple of $\lambda/N$.
+
+There are $O(N^{2/d})$ blocks through rank $2N$. In fact the eigenvalues are $O(N^{2/d})$ by comparison with an inscribed cube, and the angular and radial indices are both $O(N^{1/d})$. The angular estimate follows from the centrifugal term. The substitution multiplying a radial profile by $r^{(d-1)/2}$ gives the one-dimensional Dirichlet form on $(0,1)$ plus the nonnegative inverse-square potential of coefficient $\ell(\ell+d-2)+(d-1)(d-3)/4$. Thus the radial eigenvalues are at least $\pi^2q^2$, also directly by testing finite combinations of the regular radial eigenmodes. This proves the exceptional rank count. For $N\le n\le2N$ exclude all ranks within $c'\epsilon N^{1-2/d}$ of a block endpoint. Their number is at most $\epsilon N$ for large $N$ and small dimensional $c'$. Use $t=c''\epsilon N^{-2/d}$ in the preceding estimate, with $c''$ sufficiently small. The lower bound $\lambda\ge cN^{2/d}$ follows from an enclosing cube. This gives the claimed quantitative version.
+
+\end{proof}
+
+\section{Energy bands}
+
+\begin{proof}[Proof of Theorem~\ref{th:energy}]
+The trial space may be adjusted to take advantage of many nearly coincident angular blocks at once. We first choose intervals whose lengths reflect the available number of modes.
+
+Take the positive atomic measure $\sigma$ on $[5L/4,7L/4]$ putting mass $m_\ell$ at every block eigenvalue in this band with $\ell\ge\delta_0\sqrt L$. For sufficiently small dimensional $\delta_0>0$ it has mass comparable to $L^{d/2}$, by the leading Weyl law on the ball and the bound $C\sqrt L(1+\delta_0\sqrt L)^{d-1}$ for the omitted blocks. Every atom has mass at least $c_0 L^{d/2-1}$. At fixed $\ell$ the eigenfrequencies are the positive zeros of the regular solution of $-u''+b_\ell x^{-2}u=u$ with $b_\ell=\ell(\ell+d-2)+(d-1)(d-3)/4\ge0$, by the radial equation and rescaling. They are at least $\pi$ apart by integration by parts between zeros followed by the interval Poincaré inequality. Hence any closed interval $[x-r,x+r]\subset[L,2L]$ contains at most $1+C r/\sqrt L$ levels at each $\ell$, counting each radial level once. Summing their angular multiplicities through $\ell\le C\sqrt L$ gives mass at most $C(r+\sqrt L)L^{d/2-1}$.
+
+Fix a large dimensional constant $A$. At every atom $x$ take the largest $r$ for which
+\[
+ \sigma([x-r,x+r])\ge A r L^{d/2-1}.
+\]
+The permitted radii form a nonempty bounded closed set because the mass of a closed interval is upper semicontinuous in its radius. The largest admissible radius satisfies $r\ge c_0/A$ and $r\le C L/A$ by the mass bounds, so the interval lies in $[L,2L]$ for large $A$. The radial spacing estimate bounds its mass by $C(r+\sqrt L)L^{d/2-1}$, whence $r\le C'\sqrt L$ by increasing $A$. Choose disjoint intervals from this finite family in decreasing radius order, skipping intervals meeting one already chosen. The triples cover all atoms and each triple has mass less than $3ArL^{d/2-1}$ by maximality. Thus the chosen disjoint intervals have total length at least $c_A L$.
+
+On each chosen interval $I$ set $t=K r/L$ for a sufficiently large dimensional $K$ fixed before the final choice of $A$. For $E\in I$ take the transported ball modes below $E$ as a trial projection for $R_1(D_t,E)$. Their trace gives at least $R_1(B,E)-Ct^2 L^{1+d/2}$ since whole blocks have zero first variation. Now modify membership within the selected blocks counted by $\sigma(I)$. In each such block $|\lambda-E|\le2r$. If it was absent, insert all the modes with $a_Y\ge\alpha$. If it was present, remove all those with $a_Y\le-\alpha$. By the uniform energy expansion each modified mode gains at least $c t L$ in the trace for large $K$ and then large $L$. The trace principle here is just that summing $E-e_Y(t)$ on any finite orthonormal list gives a lower bound on the Riesz mean. Therefore
+\[
+ R_1(D_t,E)-R_1(B,E)\ge c t L\sigma(I)-Ct^2 L^{1+d/2}
+ \ge (c K A-C K^2)r^2 L^{d/2-1}.
+\]
+This proves the first bound in \eqref{eq:gain}. Clustering of the ball levels helps the argument by enlarging the intervals.
+
+\smallskip
+\noindent\emph{Sign of the instantaneous flow.}
+
+At any $E$ off both spectra let $F(t)=R_1(D_t,E)$. Transport the actual occupied modes at $t$ back to the ball. Their trace at parameter zero is at most $F(0)$, and their trace derivative at $t$ equals $F'(t)$ by the spectral gap and equality at $t$. Their second derivative on $[0,t]$ has magnitude bounded by $C L^{1+d/2}$, since the pulled-back metric and its derivatives are uniformly controlled, their kinetic energies at $t$ are at most $2L$, and there are $O(L^{d/2})$ modes by a common enclosing ball. Taylor's inequality gives
+\[
+ t F'(t)\ge F(t)-F(0)-Ct^2 L^{1+d/2}.
+\]
+By the velocity comparison in Section~2, the flow velocity at $D_t$ differs from $-(d+1)t$ times the ellipsoid velocity by $O(t^2)$ in supremum norm. The derivative of the active sum in this difference of velocities is $O(t^2 L^{1+d/2})$ by the boundary variation formula and the Rellich identity on the ellipsoid, since $x\cdot\nu$ is uniformly positive. Equivalently extend the smooth velocity difference to a field with $C^1$ norm $O(t^2)$ and differentiate the pulled-back forms. Consequently the flow derivative is at most
+\[
+ -(d+1)(F(t)-F(0))+C't^2 L^{1+d/2}.
+\]
+Taking $A$ sufficiently large in the gain estimate absorbs this final error as well. The finitely many endpoints and spectral thresholds in the selected intervals have measure zero. This proves \eqref{eq:gain}.
+
+One may take a \emph{single} ellipsoid on a set of energies of length at least $cL/\log L$. Group the selected intervals by dyadic radius $u\le r<2u$. There are $O(\log L)$ groups and some group has at least this much total length. Use $t=2K u/L$ throughout it. The gain from each modified mode is no smaller than the guaranteed lower bound $c K r$, and the quadratic costs increase by a factor of at most four in the estimates. Choose $A$ to allow this factor and again remove the two spectra at this common parameter.
+\end{proof}
+
+\section{Splitting the second eigenvalue}
+
+In this section only, write $l=\lambda_1(B)$ and $L=\lambda_2(B)$. Here and below a dot on
+$R_\gamma$ denotes the initial derivative under volume-preserving mean
+curvature flow, with the energy held fixed. We use the sum of the
+principal curvatures, positive on the sphere.
+
+\begin{proposition}
+For $d\ge2$ and $t\downarrow0$,
+\[
+ S_2(D_t)-S_2(B)=-\frac{4L}{d+2}t+O(t^2).
+\]
+For each $0<\gamma<2$, set $c=2L/(d+2)$ and $E_t=L-ct$. This energy
+avoids both spectra for small $t>0$, and
+\begin{align*}
+ R_\gamma(D_t,E_t)-R_\gamma(B,E_t)&=c^\gamma t^\gamma+o(t^\gamma),\\
+ \dot R_\gamma(D_t,E_t)&=-2\gamma(d+1)c^\gamma t^\gamma+o(t^\gamma).
+\end{align*}
+For each such $\gamma$ there are also arbitrarily large energies regular for both domains at which some $D_t$ with $t>0$ has strictly larger $R_\gamma$ than $B$ and strictly negative $\dot R_\gamma$.
+\end{proposition}
+
+\begin{proof}
+The second eigenspace of the ball has an orthonormal basis
+$p(r)\theta_i$, $1\le i\le d$, in polar coordinates $x=r\theta$.
+Indeed, if $f$ is the regular radial solution at spectral parameter
+one with $f(0)=1$, then $f'$ solves the degree-one radial equation.
+The first positive zero of $f'$ lies between the first two zeros of $f$,
+by integrating the radial equation up to the first zero and then using
+Rolle's theorem. Higher angular degrees have larger first eigenvalues by
+the strictly increasing centrifugal term in the radial Rayleigh quotient.
+
+Put $Y(\theta)=\theta\cdot H\theta$, the normal speed at $t=0$.
+The first variation matrix on this eigenspace is
+\[
+ -p'(1)^2\int_{\partial B}Y(\theta)\theta_i\theta_j\,dS
+    =-\frac{4L}{d+2}H_{ij}.
+\]
+Here $p'(1)^2=2dL/|\partial B|$ by the Rellich identity, and we used
+the spherical averages of $\theta_1^4$ and $\theta_1^2\theta_2^2$,
+respectively $3/[d(d+2)]$ and $1/[d(d+2)]$. The ground state has
+zero derivative since its normal derivative is constant. This gives
+the assertion on $S_2$.
+
+More generally, let $\lambda$ be any ball eigenvalue containing a
+degree-one radial level, and let $\beta_j$ be the eigenvalues of the
+first variation matrix on the full cluster. Restriction to the
+degree-one family gives the same matrix as above with $L$ replaced by
+$\lambda$, so $\min_j\beta_j<0$. Each lower cluster has trace derivative
+zero by rotational invariance and $\int_{\partial B}Y\,dS=0$. Take
+$0<b<-\min_j\beta_j$ such that $-b$ is not a slope and put
+$E=\lambda-bt$. The cluster eigenvalues are
+$\lambda+t\beta_j+O(t^2)$. Thus
+\[
+ R_\gamma(D_t,E)-R_\gamma(B,E)
+ =t^\gamma\sum_{\beta_j<-b}(-b-\beta_j)^\gamma+O(t^{\gamma+1}+t^2).
+\]
+The $O(t^2)$ term accounts for the separated lower clusters.
+
+At $D_t$ the flow velocity equals $-(d+1)t$ times the normal
+velocity of the ellipsoid family up to $O(t^2)$ in every smooth norm.
+Indeed the curvature derivative on the unit sphere is
+$-(\Delta_{\partial B}+d-1)Y=(d+1)Y$, with mean zero.
+The eigenvalue derivatives along the ellipsoids are
+$\beta_j+O(t)$ within each group of equal slopes. To see this, in a
+smooth orthonormal spectral frame the cluster matrix is
+$\lambda I+tM+O(t^2)$ with derivative $M+O(t)$. For $t>0$ its
+eigenvectors in the group with slope $\beta_j$ lie within $O(t)$ of
+the corresponding eigenspace of $M$, by spectral separation for the
+matrix after subtracting $\lambda I$ and dividing by $t$. The velocity
+error contributes $O(t^2)$ to the first variation matrices by
+Hadamard's formula and the Rellich identity, since $x\cdot\nu$ is
+bounded below on these ellipsoids. Taking traces gives
+\[
+ \dot R_\gamma(D_t,E)
+ =\gamma(d+1)t^\gamma\sum_{\beta_j<-b}
+             \beta_j(-b-\beta_j)^{\gamma-1}+O(t^{\gamma+1}+t^2).
+\]
+The separated lower clusters again contribute $O(t^2)$, since
+their weighted trace along the ellipsoids has zero first derivative
+at the ball and the flow speed has the additional factor $t$.
+At $\lambda=L$ and $b=c$ only the slope $-2c$ is included.
+The degree-one radial levels tend to infinity, giving the last claim.
+\end{proof}
+
+\begin{proposition}
+For every $d\ge2$ there exists $\eta_d>0$ such that for each
+$1<\gamma\le 2+\eta_d$ there is a fixed energy $E$ strictly between
+$L$ and the next distinct eigenvalue of $B$ for which
+\[
+ R_\gamma(D_t,E)>R_\gamma(B,E),\qquad
+ \dot R_\gamma(D_t,E)<0
+\]
+for all sufficiently small nonzero $t$.
+\end{proposition}
+
+\begin{proof}
+Take $E=L+s$ with $s>0$ small. Compress the pulled-back Dirichlet
+form with matrix $\exp(-2tH)$ to the ground state and the degree-one
+family at $L$. Coordinate reflections make this compression diagonal.
+In each of the two eigenspaces its trace is the original trace times
+\[
+ \frac1d\operatorname{tr}\exp(-2tH)
+      =1+\frac{2}{d-1}t^2+O(t^3)
+\]
+by rotational invariance. At $L$ the first derivatives have sum of
+squares $16dL^2/[(d-1)(d+2)^2]$. The Riesz sum of the compressed
+matrix is a lower bound by the min--max principle, with equality at
+zero. Its linear term vanishes and its coefficient of $t^2$ is
+\[
+ \frac{2\gamma}{d-1}\left[
+   \frac{4d(\gamma-1)L^2}{(d+2)^2}s^{\gamma-2}
+             -l(E-l)^{\gamma-1}-dLs^{\gamma-1}\right].
+\]
+For $1<\gamma<2$ this is positive for small $s$. At $\gamma=2$ the
+bracket tends to $4dL^2/(d+2)^2-l(L-l)>0$. For $d=2,3$ use
+$l(L-l)\le L^2/4$. For $d\ge4$ use $L/l\le 1+4/d\le2$.
+Indeed, for a normalized radial ground state $u$, the trials $x_i u$
+give $(L-l)\int_B x_i^2u^2\le1$, and integration of
+$\operatorname{div}(xu^2)$ gives $\int_B |x|^2u^2\ge d^2/(4l)$
+by Cauchy--Schwarz. Thus $l(L-l)/L^2\le4d/(d+4)^2$ since
+$(r-1)/r^2$ increases up to $r=2$. Fixing $s$ at order two and
+using continuity gives the assertion slightly above two as well.
+
+The full Riesz sum at the chosen energy is smooth near the ball.
+It has vanishing first derivative along the ellipsoids and quadratic
+coefficient $A$ at least that of the compression, so $A>0$.
+To compare velocities, subtract a multiple of volume so that the full
+first variation vanishes at the ball, using rotation invariance of the
+boundary density. Its first variation at $D_t$ is then $O(t)$ in smooth
+shape coordinates. Both velocities preserve volume. Pairing with the
+$O(t^2)$ velocity error in the preceding proof yields
+$\dot R_\gamma(D_t,E)=-2(d+1)At^2+O(t^3)$.
+\end{proof}
+
+\section{A fixed spectral gap at the disk}
+
+The next example keeps the energy fixed even at order one. It also
+keeps the number of eigenvalues below the energy fixed throughout
+the convex flow.
+
+\begin{theorem}
+In dimension two, for $|t|<1$ let $U_t$ be the domain with polar radius
+\[
+ \rho_t(\theta)=\frac{1+t\cos(3\theta)}{\sqrt{1+t^2/2}} .
+\]
+It has area $\pi$ and, for small $|t|$, analytic boundary of positive
+curvature. One has
+\[
+ S_{10}(U_t)=S_{10}(B)+Ct^2+O(t^3),\qquad C<-81.
+\]
+For every $0<\gamma\le1$ and fixed
+$\lambda_{10}(B)<E<\lambda_{11}(B)$, in particular $E=50$,
+\[
+ R_\gamma(U_t,E)>R_\gamma(B,E),\qquad
+ \dot R_\gamma(U_t,E)<0
+\]
+for sufficiently small nonzero $t$, with the smallness threshold allowed to depend on $E$ and $\gamma$. For such $t$ the energy stays in the same
+gap throughout any smooth convex area-preserving curve shortening flow starting at $U_t$.
+\end{theorem}
+
+\begin{proof}
+Area follows by direct integration and positive curvature by $C^2$
+convergence. We first locate the modes. Write $s=j^2$ when $j$ is
+a positive zero of $J_\ell$ for an integer $\ell\ge0$.
+Separation of variables gives $J_\ell(jr)e^{\pm i\ell\theta}$,
+counted once at $\ell=0$. The clusters below $50$ in increasing
+order, with their multiplicities $m_\ell$, satisfy
+\[
+\begin{array}{c|cccccc}
+ \ell&0&1&2&0&3&1\\
+ s&(5,6)&(14,15)&(26,27)&(30,31)&(40,41)&(49,50)\\
+ m_\ell&1&2&2&1&2&2 .
+\end{array}
+\]
+For completeness, put
+$p_N(\ell,x)=\sum_{h=0}^N (-x)^h\ell!/[4^h h!(\ell+h)!]$.
+At $0<x\le50$ the alternating tail bounds
+$\ell!(2/\sqrt{x})^\ell J_\ell(\sqrt{x})$ between $p_{15}$ and
+$p_{16}$. The rational signs below follow by starting with $w=1$
+and replacing $w$ by $1-xw/[4h(\ell+h)]$ for $h=N,\ldots,1$.
+\[
+ \begin{array}{c|l|l}
+ \ell & p_{15}>0\text{ at }x & p_{16}<0\text{ at }x\\ \hline
+ 0 & 5,31,50 & 6,30\\
+ 1 & 14,50 & 15,49\\
+ 2 & 26 & 27\\
+ 3 & 40 & 41\\
+ 4 & 50 &
+ \end{array}
+\]
+For $\ell\ge1$ consecutive zeros, including zero, are more than
+$\pi$ apart. Apply the interval Poincar\'e inequality to
+$y(r)=\sqrt r J_\ell(r)$ using
+$-y''=(1-(\ell^2-1/4)/r^2)y$. This proves the counts at degrees
+one and two. At degree three an earlier zero would be less than
+$\sqrt{41}-\pi<\sqrt{26}$, impossible by monotonicity of the first
+zero in angular degree. Thus at degree four the first zero exceeds
+$\sqrt{40}$ and the positive sign at $\sqrt{50}$ excludes a zero
+up to that point. Higher degrees follow by monotonicity.
+At degree zero use $J'_0=-J_1$ and the displayed signs.
+
+For earlier second-order perturbation calculations at the disk by
+A.~Berger, see the discussion and applications in
+\cite[Section~6.1]{BLNP}. We give the calculation for the needed
+sum here. Put $Y=\cos(3\theta)$. In each cluster the first variation matrix
+vanishes since multiplication by $Y$ shifts angular frequency by
+$\pm3$, never carrying $\ell$ to $\ell$ or $-\ell$. We claim that
+the coefficient of $t^2$ in the cluster sum is $m_\ell c_\ell(s)$,
+where
+\[
+ c_\ell(s)=s\left[1+\frac{j}{2}
+       \sum_{a\in\{\ell-3,\ell+3\}}\frac{J'_a(j)}{J_a(j)}\right].
+\]
+Here $J_{-a}=(-1)^a J_a$ and the denominators are nonzero by
+the cluster list.
+
+Use a smooth orthonormal frame for this isolated cluster, starting
+with the displayed complex modes with a common normalization.
+Such a frame is obtained by pulling back through diffeomorphisms
+equal to the radial map near the boundary and to the identity near
+zero, projecting the original basis by a resolvent contour around
+$s$, and normalizing its Gram matrix. The pulled-back forms have
+fixed domain and smooth coefficients, so the resolvent on the
+contour is smooth by the inverse identity. Smooth dependence up to
+the wall follows by the Dirichlet elliptic estimates applied to
+the frame equation and its derivatives. In physical coordinates
+the frame satisfies the eigenfunction system with the compressed
+matrix $sI+t^2 M+O(t^3)$.
+
+Suppressing the common normalization, take
+$u=J_\ell(jr)e^{i\ell\theta}$ and denote the coefficients of $t,t^2$
+at fixed position by $w,v$. Differentiation in the interior and
+Taylor expansion at the moving wall give
+\[
+ (-\Delta-s)w=0,\qquad
+ w|_{r=1}=-Y\partial_r u,\qquad
+ v|_{r=1}=-Y\partial_r w+\tfrac14\partial_r u-\tfrac12Y^2\partial_{rr}u .
+\]
+The derivatives on the right are evaluated at $r=1$. Modulo a
+member of the original eigenspace,
+\[
+ w=-\frac{jJ'_\ell(j)}2
+    \sum_{a\in\{\ell-3,\ell+3\}}\frac{J_a(jr)}{J_a(j)}e^{ia\theta}.
+\]
+The omitted term cannot affect the frequency $\ell$ in the trace
+of $v$, by the same shift argument. Using
+$J_\ell''(j)=-J_\ell'(j)/j$, that Fourier coefficient is
+\[
+ J'_\ell(j)\left[\frac j2+\frac{j^2}4
+           \sum_{a\in\{\ell-3,\ell+3\}}\frac{J'_a(j)}{J_a(j)}\right].
+\]
+On the other hand, in frequency $\ell$ the source in
+$(-\Delta-s)v$ is $M_{\ell\ell}u$. A particular solution is
+$M_{\ell\ell}\partial_j u/(2j)$, and the regular homogeneous
+solution has zero trace. Comparing traces gives
+$M_{\ell\ell}=c_\ell(s)$. Reflection gives the same diagonal
+entry in frequency $-\ell$ for $\ell>0$. This suffices even
+when the modes mix at second order.
+
+At $J_\ell(j)=0$ use $J_{a+1}(j)=2aJ_a(j)/j-J_{a-1}(j)$
+and $J'_a(j)=J_{a-1}(j)-aJ_a(j)/j$ to obtain
+\[
+ j\frac{J'_{\ell+3}(j)}{J_{\ell+3}(j)}
+   =\frac{2(\ell+1)s}{4(\ell+1)(\ell+2)-s}-\ell-3.
+\]
+Replacing $\ell$ by $-\ell$ gives the expression for $\ell-3$.
+Thus
+\[
+ \frac{c_\ell(s)}s=-2+\frac{(\ell+1)s}{4(\ell+1)(\ell+2)-s}
+                    +\frac{(1-\ell)s}{4(1-\ell)(2-\ell)-s}.
+\]
+In order, the six terms $m_\ell c_\ell(s)$ have strict upper bounds
+\[
+ 24,\qquad 40,\qquad 155,\qquad -120,\qquad 390,\qquad -570 .
+\]
+For the first three insert the upper endpoints in the increasing
+expressions on the respective intervals. The fourth is less than
+$-4s$. The fifth is at most $82(-2+164/39+80/32)$ and the last
+at most $-196(1+50/26)$. This proves the bound for $C$.
+
+Every nonempty tail sum of these six bounds is negative. Since the
+first variation matrices vanish, the quadratic coefficient $A$ of
+$R_\gamma(U_t,E)$ equals $-\gamma$ times the sum of the six actual
+terms weighted by $(E-s)^{\gamma-1}$. These weights are positive
+and nondecreasing, so summation by parts gives $A>0$.
+The curvature minus its average is $8tY+O(t^2)$ in smooth norms
+by the linearization $-Y''-Y$. The same volume subtraction as
+for the ellipsoids now gives
+$\dot R_\gamma(U_t,E)=-16At^2+O(t^3)$.
+
+For the gap assertion we need only the smooth convex evolution considered in \cite[Section~4, p.~9]{Alexa}, where the existence result is attributed to Gage. The following argument applies on its entire interval of smooth convex existence. The perimeter has derivative
+$-\int_{\partial U}(\kappa-\bar\kappa)^2\,dS$ along the flow
+and its initial value tends to $2\pi$. Convex sets of area $\pi$
+with perimeter tending to $2\pi$ approach the disk in Hausdorff
+distance up to translation. Indeed diameter is bounded by half
+the perimeter, so after centering we can extract a convergent
+subsequence. Area continuity, perimeter lower semicontinuity and
+isoperimetric equality force every limit to be a disk. Inclusion
+between concentric disks of radii tending to one gives spectral
+convergence. Applying this to any putative sequence of crossing
+times with starting parameters tending to zero proves persistence
+of the gap.
+\end{proof}
+
+\begin{remark}
+For an orthonormal Dirichlet eigenbasis on $U_t$, Hadamard's formula
+at order one gives
+\[
+ \int_{\partial U_t}(\kappa-\bar\kappa)
+     \sum_{\lambda_j<E}|\partial_\nu u_j|^2\,dS
+ =-\dot R_1(U_t,E)>0 .
+\]
+This reverses
+\cite[Theorem~4.1, (39), and its proof, (44)]{Alexa} arbitrarily
+close to the disk. For positive curvature on the circle and outward
+displacement, the linearized curvature on the unit circle is
+$-Y''-Y$. Its multiplier $n^2-1$ has the opposite sign to the one
+in \cite[(42)]{Alexa} when the graph displacement is outward.
+One can locate an issue already in the series of
+\cite[Lemma~3.3, (26)]{Alexa}. On the unit ball in any $d\ge2$
+take both test functions to be a real spherical harmonic $Y$ of
+positive degree with $\int_{\partial B}Y^2\,dS=1$. Fix the ground
+state, with constant nonzero normal derivative $a$. For each
+radial level above the cutoff with angular factor $Y$, the
+normalized mode $u_j$ has normal derivative
+$\pm\sqrt{2\lambda_j}\,Y$ by the Rellich identity. For a cutoff
+above the ground state, these terms alone in the proposed
+nonnegative series are
+\[
+ \frac{2\left|\int_{\partial B}Y\,a\,\partial_\nu u_j\,dS\right|^2}
+      {\lambda_j-\lambda_1}
+ =4a^2\frac{\lambda_j}{\lambda_j-\lambda_1}\longrightarrow 4a^2>0.
+\]
+The series therefore diverges. The derivative paired with $Y$
+is finite for a cutoff off the spectrum by smooth dependence of
+the separated spectral frame up to the boundary. In particular
+choose $Y$ proportional to $\theta_1$. This velocity is induced by
+translation, so the centered density on the translated spheres stays
+identically zero. The derivative pairing then vanishes, whereas the
+series still diverges.
+\end{remark}
+
+
+\section{The best shapes at high energy}
+
+Fix an order $\gamma>0$ and an energy $\lambda>0$ and add the powers $(\lambda-\lambda_j)^\gamma$ over the Dirichlet eigenvalues $\lambda_j<\lambda$
+of an open set of volume one. Which sets make this Riesz mean of order $\gamma$ largest when $\lambda$ is large? By Weyl's law the
+leading term is the same for all sets of volume one. For a fixed bounded set with Lipschitz boundary the second term, which is
+subtracted, is proportional to the surface area \cite[Theorem~1.1]{JFL}. This suggests that the best sets are close to a
+ball. But a set that depends on $\lambda$ can have structure on the scale of the wavelength, and then the law for a fixed
+set gives no information.
+
+Frank and Larson ask in \cite[Section~1]{FL} whether optimizers among all open sets converge to a ball up to translations, and
+they state that the question is open in this generality. For convex sets and for disjoint unions of convex sets they
+prove convergence, also for some orders below one \cite{FLconvex,FL}. For the Dirichlet Laplacian on all open sets
+convergence was proved for every order $\gamma\ge1$ in our paper \cite{Asym}, whose method does not apply below one. Here we prove it for $19/20\le\gamma<1$
+(Theorem~\ref{J:th:main}) and more generally for every order strictly above the critical order, which is less than $19/20$ and is the smallest order at which the
+sharp semiclassical inequality \eqref{J:eq:sharp} holds for all open sets (Theorem~\ref{J:th:critical}). The number $19/20$ comes from
+\cite[Theorem~1.1]{Means}, which proves this inequality for every order from $19/20$ on. The convergence is in measure, for all open sets $U_\lambda$ of volume one whose Riesz means differ from the supremum by an error of smaller order than the second term.
+
+We also compare individual eigenvalues with those of the ball of equal volume. If a set differs from all translates of this
+ball by at least a fixed fraction of its volume, then in every sufficiently large initial range of ranks a positive fraction of its eigenvalues exceed those of the
+ball, even after each rank $j$ for the ball is increased by a shift of order $j^{1-1/d}$ (Corollary~\ref{J:cor:stable}).
+
+Let $d\ge2$, $\nu=d/2$ and let $B$ be a ball of volume one in $\Rd$.
+Write $P(E)=|D\ind_E|(\Rd)$ for the distributional perimeter of a
+measurable set, with $P(E)=\infty$ if $D\ind_E$ is not a finite measure. On an open set $U$ of finite positive volume consider
+the Dirichlet Laplacian $A_U$ with form domain $H^1_0(U)$, eigenvalues
+$\lambda_j(U)$, $j\ge1$, listed in nondecreasing order with multiplicities, and the sums
+\[
+ R_\gamma(U,\lambda)=\sum_j(\lambda-\lambda_j(U))_+^\gamma,\qquad
+ L_{\gamma,d}=\frac{\Gamma(1+\gamma)}
+ {(4\pi)^{d/2}\Gamma(1+\gamma+d/2)}.
+\]
+At $\gamma=0$ we use the closed count, that is, $R_0(U,\lambda)$ is the number of $j$ with $\lambda_j(U)\le\lambda$.
+The sharp semiclassical inequality of order $\gamma\ge0$ is
+\begin{equation}\label{J:eq:sharp}
+ R_\gamma(U,\lambda)\le L_{\gamma,d}|U|\lambda^{\nu+\gamma}\qquad(\lambda>0).
+\end{equation}
+The embedding of the form
+domain into $L^2(U)$ is compact by local compactness and the
+uniform $L^2$ tail estimate from a Sobolev embedding into some
+$L^p$, $p>2$.
+
+\begin{theorem}\label{J:th:main}
+Let $d\ge2$ and $19/20\le\gamma<1$, and let $B\subset\Rd$ be a ball of volume one. There exists a constant
+$0<s_{\gamma,d}\le L_{\gamma,d-1}/4$ such that, as $\lambda\to\infty$,
+\begin{equation}\label{J:eq:main}
+ \sup_{|U|=1} R_\gamma(U,\lambda)
+  = L_{\gamma,d}\lambda^{\nu+\gamma}
+     -s_{\gamma,d}P(B)\lambda^{\nu+\gamma-1/2}
+     +o(\lambda^{\nu+\gamma-1/2}).
+\end{equation}
+The supremum is over all open sets $U\subset\Rd$ of volume one.
+If $U_\lambda\subset\Rd$ are open sets with $|U_\lambda|=1$ and the difference between the supremum and
+$R_\gamma(U_\lambda,\lambda)$ is $o(\lambda^{\nu+\gamma-1/2})$, then
+\[
+            \inf_{y\in\Rd}|U_\lambda\triangle(B+y)|\longrightarrow0
+            \qquad(\lambda\to\infty).
+\]
+\end{theorem}
+
+We call $j$ the rank of $\lambda_j(U)$, and we call $X(U)=L_{\gamma,d}|U|-R_\gamma(U,1)$ the deficit of $U$. For the empty set
+we set all these quantities equal to zero.
+The lower estimate for
+the deficit has the following form for several limits obtained by
+translations. Convergence of sets locally in measure means local
+$L^1$ convergence of their indicator functions.
+
+\begin{theorem}\label{J:th:liminf}
+Let $d\ge2$ and $19/20\le\gamma<1$, let $s_{\gamma,d}$ be the constant of Theorem~\ref{J:th:main} and let
+$X(U)=L_{\gamma,d}|U|-R_\gamma(U,1)$. Suppose that
+$R_i\to\infty$, that $U_i\subset\Rd$ are open and that $|U_i|\le C R_i^d$ with a constant $C$.
+For a fixed $k\ge1$ let $y_{ij}\in\Rd$, $1\le j\le k$, be such that
+$|y_{ij}-y_{i\ell}|\to\infty$ for $j\ne\ell$ as $i\to\infty$. If $R_i^{-1}U_i-y_{ij}$
+converges locally in measure to a measurable set $E_j$ for each $j$, then
+\begin{equation}\label{J:eq:profiles}
+             \liminf_{i\to\infty}R_i^{1-d}X(U_i)
+                  \ge s_{\gamma,d}\sum_{j=1}^k P(E_j).
+\end{equation}
+\end{theorem}
+
+We call the sets $E_j$ profiles. These statements extend the corresponding results at $\gamma\ge1$
+in \cite[Theorems 1.2 and 1.4 and (4.4)]{Asym}. We follow the strategy
+there of repeating a local configuration on the faces of a polytope,
+comparing on cubes near points of the reduced boundary and using
+isoperimetry for the limiting sets. The Riesz mean of an order above one is a positive weighted integral of Riesz means of order one, which have a
+variational characterization. The method there uses this, and it is unavailable below order one.
+Instead we use the two-sided estimate on the counting error from
+\cite{Means}. It allows us to approximate $X(U)$ by signed sums of the heat trace deficits $|U|-(4\pi t)^\nu\Tr e^{-tA_U}$,
+with an error of at most a small multiple of the expected heat loss $D(U)$ defined in Section~\ref{J:sec:heat}, uniformly in $U$.
+The lower bound on $X$ in the same units makes the approximation
+relative. The signed densities present two difficulties. A limit
+could carry negative mass singular to the perimeter measure, and
+negative mass could escape all the chosen translates. Sections
+\ref{J:sec:blow} and \ref{J:sec:escape} exclude these possibilities.
+
+For a fixed ball the second coefficient equals $L_{\gamma,d-1}/4$
+by \cite[Theorem 1.1]{JFL}, giving the upper bound on $s_{\gamma,d}$.
+Our formula for $s_{\gamma,d}$, in \eqref{J:eq:constant} below, allows
+the shape of a boundary layer to vary at the wavelength scale.
+For $\gamma\ge3/2$ the coefficient equals the ball coefficient
+by \cite[Theorem 1.2(iii)]{Asym}. Below $3/2$ we leave that
+identification open.
+
+For bounded open convex sets Frank and Larson introduced
+critical Riesz exponents in \cite[Section~1.3]{FLconvex}.
+Their Theorem~4.5 characterizes the positive Dirichlet orders
+strictly above the convex critical exponent by a uniform
+two-term inequality. Their Theorem~1.7 treats shape optimization
+in the convex class, including convergence up to translation
+in Hausdorff distance to a ball for some orders below one
+and collapse to long thin sets if the convex exponent in dimension
+$d-1$ exceeds the order by more than $1/2$. For disjoint unions of
+convex sets, \cite[Remark~6.2]{FLconvex} states that nearly optimizing sets
+converge to a single ball above the convex critical exponent and that this fails
+below it. The convergence is Theorem~6.2(a) in the first version of that paper,
+\href{https://arxiv.org/abs/2410.04769v1}{arXiv:2410.04769v1}, and \cite[Theorem~4.2(a)]{FL}. The convex
+critical exponent is less than one by \cite[Theorem~2.1]{FL}. Our critical orders
+refer separately to all open sets of finite positive volume
+and to bounded stacks, that is, bounded open sets for which almost all
+sections by hyperplanes perpendicular to a fixed axis are convex or empty.
+
+Section~\ref{J:sec:critical} extends the two theorems above for
+the unrestricted class to every order strictly above its critical
+order and gives concentration bounds below criticality in both
+classes. If the sharp inequality fails at some order in the class of stacks, then stacks of unit volume whose Riesz means of this order
+approach the best possible constant in the leading term at high energy have volume tending to zero in every ball of fixed radius, uniformly in its center. Section~\ref{J:sec:ranks} uses the known sharp
+order-two coefficient to obtain individual rank inequalities
+for all open sets. Theorem~\ref{J:th:blocks} and
+Corollary~\ref{J:cor:stable} quantify respectively the comparison
+with the Weyl prediction and the effect of asymmetry.
+
+\section{Relative approximation by heat traces}\label{J:sec:heat}
+
+For $s>0$ write
+\[
+ D_U(s)=\min_{v\in H^1_0(U)}\int_U\big(|1-v|^2+s|\nabla v|^2\big),
+ \qquad D(U)=D_U(1).
+\]
+The minimum exists by the Hilbert space projection theorem. It equals $|U|-\langle1,(1+sA_U)^{-1}1\rangle$, the heat that a body $U$ of initial temperature one
+loses through its boundary up to an exponentially distributed time of mean $s$, and we call $D(U)$ the expected heat loss of $U$.
+For $x>0$ let $F_U(x)=|U|-R_0(U,x)/(L_{0,d}x^\nu)$.
+We need the following estimates, with constants uniform over $U$,
+\begin{align}
+ c_0D(U)&\le X(U)\le C D(U),&
+ |F_U(x)|&\le C\max(1,x^{-1})D(U),                    \label{J:eq:base}\\
+ 0&\le |U|-(4\pi t)^\nu\Tr e^{-tA_U}
+                   \le 7D_U(t/6) \quad (t>0),         \label{J:eq:heat}\\
+ D(U)&\ge c_d |U|^{1-1/d}\qquad (|U|\ge1).            \label{J:eq:vol}
+\end{align}
+Here $c_0,c_d>0$. In fact
+$\min(1,s)D(U)\le D_U(s)\le\max(1,s)D(U)$ by the variational
+definition. Thus \eqref{J:eq:base} follows from
+\cite[Theorems 3.2 and 6.1 and Corollary 8.3]{Means}, with
+the factor $L_{\gamma,d}$ restored in $X$. Estimate \eqref{J:eq:heat}
+is part of \cite[Corollary 3.3]{Means}. For \eqref{J:eq:vol} one
+can use \cite[(9.2)]{Means} at $x=L_{0,d}|U|$ when $x\ge1$.
+Here is also a direct argument for the entire range.
+
+Let $v$ be the minimizer at $s=1$ and extend it by zero. It
+takes values in $[0,1]$ by truncation. For $w=\min(1,2v)$,
+\begin{equation}\label{J:eq:cut}
+   \|w-\ind_U\|_1\le4D(U),\qquad \|\nabla w\|_1\le4D(U).
+\end{equation}
+Indeed the portion of $U$ with $v<1/2$ has measure at most
+$4D(U)$, so Cauchy--Schwarz there gives the gradient estimate,
+using vanishing of weak gradients almost everywhere on level sets.
+Since $\int |U\cap(U+z)|\,dz=|U|^2$, there is a vector
+$|z|\le C_d |U|^{1/d}$ with $|U\triangle(U+z)|\ge |U|$ by averaging
+over a ball of volume $2|U|$. Bound the difference by
+$2\|w-\ind_U\|_1+|z|\|\nabla w\|_1$ to obtain \eqref{J:eq:vol}.
+
+\begin{lemma}\label{J:lem:approx}
+For any $\eta>0$ there are finitely many $t_j>0$ and
+$a_j\in\mathbb R$ such that
+\begin{equation}\label{J:eq:approx}
+ J(U)=\sum_j a_j\big(|U|-(4\pi t_j)^\nu\Tr e^{-t_j A_U}\big),
+       \qquad |J(U)-X(U)|\le\eta D(U)
+\end{equation}
+for every open $U$ of finite volume.
+\end{lemma}
+\begin{proof}
+Integrating $F_U$ against $L_{\gamma,d}$ times the beta density
+of parameters $\nu+1,\gamma$ gives $X(U)$. Integrating it against
+\[
+           k_t(x)=\frac{t^{\nu+1}}{\Gamma(\nu+1)}x^\nu e^{-tx}
+\]
+gives $|U|-(4\pi t)^\nu\Tr e^{-tA_U}$. Both identities follow by
+integrating each step of the count. The span of $k_t$ for positive
+integer $t$ is dense in $L^1((1+x^{-1})\,dx)$ on $(0,\infty)$.
+Indeed if a bounded function $h$ annihilates the span, push the
+finite measure
+$h(x)(1+x^{-1})x^\nu e^{-x}\,dx$ to $[0,1]$ under $x\mapsto e^{-x}$.
+All its polynomial moments vanish, so the measure vanishes and
+$h=0$ almost everywhere. The beta density belongs to this weighted
+space as $\nu,\gamma>0$. Approximation and \eqref{J:eq:base} prove
+the result.
+\end{proof}
+
+Polynomials in $e^{-x}$ are also the tool in the Tauberian theorem for the Laplace transform of signed measures in
+\cite[Section~8]{JFL}. Here the error is measured in units of $D(U)$, uniformly over all open sets.
+
+Fix one $J$ with $0<\eta<c_0/2$. For every open $O$, including
+infinite-volume sets, let $p_O$ be the zero-extended Dirichlet heat
+kernel with generator $\Delta$ and write
+\[
+ h_t(O,x)=\ind_O(x)-(4\pi t)^\nu p_O(t,x,x),\quad
+ j_O=\sum_j a_j h_{t_j}(O,\cdot),\quad
+ \ell_O=\sum_j |a_j| h_{t_j}(O,\cdot).
+\]
+We have $0\le h_t\le1$. For $|O|<\infty$,
+\begin{equation}\label{J:eq:coercive}
+       J(O)=\int j_O\ge(c_0/2)D(O),\qquad
+       \int |j_O|\le\int\ell_O\le C_J D(O)
+\end{equation}
+by \eqref{J:eq:base}--\eqref{J:eq:heat} and \eqref{J:eq:approx}.
+Constants in the proof for this fixed sum may depend on $J,d$.
+We use $C,c$ for positive constants that may change from line to line.
+
+\begin{lemma}\label{J:lem:local}
+If two open sets agree on $B_r(x)$ then their values of $j$ and
+of $\ell$ at $x$ differ by at most $C e^{-c r^2}$. If
+$O_1\cap B_r(x)\subset O_2$ and $x\in O_1$, then
+$\ell_{O_2}(x)\le \ell_{O_1}(x)+C e^{-c r^2}$.
+In particular $\ell_O(x)\le C e^{-c\dist(x,O^c)^2}$ inside $O$.
+\end{lemma}
+\begin{proof}
+For a fixed time $t_j$, cutting $O$ by the ball changes the heat
+kernel at $(x,x)$ by at most $C e^{-c r^2}$. For $r\ge1$ the
+difference counts paths that reached the sphere and returned.
+By the strong Markov property it is bounded by
+\[
+         \sup_{0<u\le t_j,\ |z|=r}(4\pi u)^{-\nu}e^{-|z|^2/(4u)}
+                    \le C e^{-c r^2}.
+\]
+Equivalently one can first bound the density in a neighborhood
+of $x$ and pass to the diagonal by interior continuity.
+The killed Brownian representation with covariance $2t I$ applies
+to arbitrary open sets by increasing smooth bounded exhaustion.
+The form domains exhaust a dense subspace by compact approximation,
+and a continuous path in the open set through time $t$ has compact
+range there. For $r<1$ use the free bound. Compare the cut
+domains by monotonicity and sum the finitely many estimates.
+\end{proof}
+
+\section{The surface cost of a signed heat sum}\label{J:sec:cell}
+
+Use $Q_a=(-a,a)^d$ and $H=\{x_d<0\}$. For $w\ge1$ define
+\begin{equation}\label{J:eq:cell}
+ b_w(J)=\liminf_{a\to\infty}\inf_O
+     \frac{1}{(2a)^{d-1}}\int_{Q_a} j_O,\qquad
+ b(J)=\lim_{w\to\infty}b_w(J).
+\end{equation}
+The infimum is over all open $O$ agreeing with $H$ outside the
+closed cube $\overline Q_{a-w}$. We consider $a>10w$ throughout.
+The numbers $b_w(J)$ are nondecreasing in $w$. They are bounded
+above by the cost of taking $O=H$, which by reflection tends to
+$\sum_j a_j\sqrt{\pi t_j}/2$ per unit area.
+
+\begin{lemma}\label{J:lem:repeat}
+We have $0<b(J)<\infty$ and
+\begin{equation}\label{J:eq:upperJ}
+ \limsup_{R\to\infty} R^{1-d}\inf_{|U|=R^d} J(U)\le b(J)P(B).
+\end{equation}
+For the two constant models $H_0=\varnothing,\Rd$, if $O$ agrees
+with $H_0$ off $\overline Q_{a-w}$, then
+\begin{equation}\label{J:eq:constantcell}
+               \int_{Q_a} j_O\ge -C e^{-cw^2}a^{d-1}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Fix a bounded convex polytope $\Pi$ of volume one, identifying
+it with its interior, and one competitor $O$ in \eqref{J:eq:cell}.
+On each facet of $R\Pi$ place a grid of $(d-1)$-dimensional
+cubes of side $2a$. Use those in the facet at distance at least
+$C_\Pi a$ from its relative boundary. Center on each selected
+cube a $d$-dimensional cube of the same side with one axis normal
+to the facet. For $C_\Pi$ large enough and $R$ large at fixed $a$,
+these cubes have disjoint interiors and the original polytope
+agrees with the respective half-space throughout the
+$2a$-neighborhood of each cube. Indeed, on each facet the distance
+to every other supporting plane of the defining finite list is
+bounded below by a positive constant times distance to the relative
+boundary, by the affine inequalities. The area left uncovered is
+$O_{\Pi,a}(R^{d-2})$, by the fixed width of the omitted strips.
+
+Insert the rotated and translated copies of $O$ in these cubes.
+This defines an open set since each change is supported at distance
+at least $w$ from the cube boundary. In a selected cube, at depth
+$r$ inside it, the resulting set agrees with the corresponding
+isolated copy on the ball of radius $w+r$ about the point. Indeed
+the other changes have distance at least $w+r$, and $w+r\le2a$.
+By Lemma~\ref{J:lem:local}, the cost of this comparison in the
+integral of $j$ for a single cube is at most
+\[
+        C a^{d-1}\int_0^a e^{-c(w+r)^2}\,dr
+          \le C e^{-c' w^2} a^{d-1}.
+\]
+Outside all cubes compare to the original polytope. The error is
+bounded by the sum of Gaussian tails in the distances to the
+smaller closed cubes. For each one the integral outside its larger
+cube is bounded by
+$C\int_w^\infty (a+r)^{d-1}e^{-cr^2}\,dr\le C e^{-c'w^2}a^{d-1}$,
+using the maximum norm to bound distances from below.
+
+Off the selected cubes the original absolute density has integral
+at most
+\[
+       C e^{-ca^2}P(\Pi)R^{d-1}+O_{\Pi,a}(R^{d-2}).
+\]
+To see this, project interior points to nearest facets and integrate
+the Gaussian depth bound along their normals. The points at depth
+less than $a$ over the covered portions already belong to the cubes,
+up to null sets. The integral over the remaining normals is bounded
+by a constant times the uncovered area.
+
+The new volume differs from $R^d$ by $O_{\Pi,a}(R^{d-1})$.
+Start with $(R-C_{\Pi,a})\Pi$ instead, choosing the constant large
+enough to ensure the resulting volume is at most $R^d$.
+Add a separated open cube of the missing volume if necessary.
+The energies of separated components add, and by the depth bound
+the added cost is $O_{\Pi,a}(1+R^{(d-1)^2/d})=o(R^{d-1})$.
+Counting the copies by the area they cover now gives
+\begin{equation}\label{J:eq:repl}
+ \limsup_{R\to\infty} R^{1-d}\inf_{|U|=R^d}J(U)
+ \le P(\Pi)\left((2a)^{1-d}\int_{Q_a} j_O+C e^{-cw^2}\right).
+\end{equation}
+The constants in the parentheses are independent of the cell.
+The left side is bounded below by a positive constant by
+\eqref{J:eq:vol} and \eqref{J:eq:coercive}. With one fixed polytope
+this gives finite lower bounds for the $b_w(J)$ and $b(J)>0$.
+Take the successive limits in \eqref{J:eq:cell} on the right of
+\eqref{J:eq:repl}, then approximate the ball by volume-one convex
+polytopes with perimeters tending to $P(B)$.
+
+For \eqref{J:eq:constantcell}, the empty model follows from
+\eqref{J:eq:coercive}. For the full model tile the interior of a
+large cube by cells, leaving an exterior rim of width between
+$2a$ and $4a$ inside the large cube. In the rim retain the full
+set. In other words, remove from one large open cube the translates of the closed set
+$\overline Q_{a-w}\setminus O$, so that the common faces of the cells stay in the set. The same comparison per cell with its isolated copy holds.
+The rim has cost bounded by a constant times its volume. Apply
+$J\ge0$ to the resulting bounded open set, divide by the number
+of cells and let the outer side grow with $a,w$ fixed. This proves
+\eqref{J:eq:constantcell}.
+\end{proof}
+
+\begin{lemma}\label{J:lem:join}
+Let $H_0$ be the half-space $H$, the empty set or the whole space,
+and let $\iota=1$ in the half-space case and zero otherwise.
+For an open set $U$, set
+\[
+ O=(U\cap Q_{a-2w})\cup(H_0\setminus\overline Q_{a-4w}),
+       \qquad Z=Q_a\setminus Q_{a-5w}.
+\]
+Then
+\begin{equation}\label{J:eq:join}
+ \int_{Q_a}j_U\ge\int_{Q_a}j_O-
+ C\left(\int_Z\ell_U+|Z\cap(U\triangle H_0)|
+       +e^{-cw^2}a^{d-1}+\iota w a^{d-2}\right).
+\end{equation}
+\end{lemma}
+\begin{proof}
+At depth $r>5w$ within the cube the two sets agree in a ball
+of radius $r-4w$. Integrating the error of Lemma~\ref{J:lem:local}
+gives the exponential term. In $Z$ charge the original density
+to $\ell_U$ and the new one on $U\triangle H_0$ to its volume.
+Elsewhere in $Z$ it suffices to consider points of $U\cap H_0$.
+At depth at least $3w$ the new set locally contains $U$ on a
+ball of radius $w$. At smaller depth it locally contains $H_0$
+on that radius. Thus the new absolute density is bounded by
+$\ell_U+\ell_{H_0}+C e^{-cw^2}$ there. Absorb the extra factor
+$w$ from the layer volume by decreasing the exponential constant.
+For either constant model $\ell_{H_0}=0$. In the half-space case
+its layer integral is $O(w a^{d-2})$, by Gaussian decay at the
+top and bottom and normal integration along the side faces.
+\end{proof}
+
+\section{Limits of the signed densities}\label{J:sec:blow}
+
+Suppose $R_i\to\infty$, $|U_i|\le C R_i^d$ and
+$J(U_i)=O(R_i^{d-1})$. We may translate the sets independently
+for different $i$. By \eqref{J:eq:cut} and \eqref{J:eq:coercive},
+the functions $w_i(R_i\,\cdot)$ constructed from $U_i$ are bounded
+in $BV(\Rd)$ and differ from $\ind_{R_i^{-1}U_i}$ in $L^1$ by
+$O(R_i^{-1})$. Thus after a subsequence $R_i^{-1}U_i$ converge
+locally in measure to a set $E$ of finite perimeter. On another
+subsequence we have vague limits of measures
+\begin{equation}\label{J:eq:vague}
+    R_i j_{U_i}(R_i x)\,dx\longrightarrow\mu,\qquad
+    R_i \ell_{U_i}(R_i x)\,dx\longrightarrow\tau,\qquad |\mu|\le\tau ,
+\end{equation}
+with uniformly bounded total variation by \eqref{J:eq:coercive}.
+Write $p=|D\ind_E|$.
+
+\begin{proposition}\label{J:prop:local}
+Every such limit satisfies $\mu\ge b(J)p$ as measures.
+\end{proposition}
+
+\begin{proof}
+In coordinates with arbitrary origin and orientation consider
+concentric cubes $Q_a$ and one of the three models $H_0$ above
+in those coordinates. For $r>0$ put
+\[
+        \phi_r=\frac2r\int_{r/2}^r \ind_{Q_a}\,da,\qquad
+        A_r=\frac2r\int_{r/2}^r(2a)^{d-1}\,da .
+\]
+The function $\phi_r$ is continuous with compact support,
+equals one on $Q_{r/2}$ and vanishes outside $Q_r$.
+For each $w\ge1$ we claim, with constants $C,c$ that do not depend on $r$, $w$, the center or the orientation,
+\begin{equation}\label{J:eq:limitcube}
+ \int\phi_r\,d\mu\ge \iota b_w(J) A_r
+     -C e^{-cw^2}r^{d-1}-\frac{Cw}{r}|Q_r\cap(E\triangle H_0)|.
+\end{equation}
+Apply Lemma~\ref{J:lem:join} with the cube and model dilated by
+$R_i$ about the global origin, so the half side becomes $aR_i$.
+The constructed set agrees with the model outside the smaller
+closed cube of half side $aR_i-w$. In the half-space case use
+the lower bound $(b_w(J)-o(1))(2aR_i)^{d-1}$ for the cell
+integral, uniform for $r/2\le a\le r$ by the definition of the
+liminf. Otherwise use \eqref{J:eq:constantcell}. Average the resulting
+inequalities over $a$ before passing to the limit. Each point lies
+in the layers $Z$ for at most the fraction $10w/(rR_i)$ of the
+radii. Thus after multiplying by $R_i^{1-d}$ the term with
+$\ell_{U_i}$ tends to zero by \eqref{J:eq:coercive}, and the volume
+term is bounded in the limit by the last term in
+\eqref{J:eq:limitcube}. The term of order $w(aR_i)^{d-2}$ is
+negligible at fixed $w,r$. This proves \eqref{J:eq:limitcube}.
+
+\paragraph{At the reduced boundary.}
+At $p$-almost every center choose the tangent half-space and align
+the last axis with its normal. By De Giorgi's theorem
+\cite[Remark 3.3 and Theorem 3.10]{Caniato},
+$|Q_r\cap(E\triangle H_0)|=o(r^d)$ and the rescaled perimeter
+measures tend locally to plane area measure. Hence
+$\int\phi_r\,dp=A_r+o(r^{d-1})$. Differentiation of measures gives
+\[
+                \int\phi_r\,d\mu=g A_r+o(r^{d-1}),
+\]
+where $g$ is the value at the center of the density of the part
+of $\mu$ absolutely continuous with respect to $p$. Indeed the
+total variation of $\mu-g p$ on the ball of radius $\sqrt d\,r$
+about the center is $o(p(B_{\sqrt d\,r}))=o(r^{d-1})$. Divide \eqref{J:eq:limitcube} by $A_r$ and let
+$r\downarrow0$ and then $w\to\infty$. This proves $g\ge b(J)$.
+
+\paragraph{The part singular with respect to perimeter.}
+Put $\xi=|\mu|$. At $\xi$-almost every point of the part of
+$\xi$ singular with respect to $p$, differentiation using centered
+axis-parallel cubes gives $p(Q_r)=o(\xi(Q_r))$ and the density of
+$\mu$ with respect to $\xi$ is either $1$ or $-1$.
+At almost every such center there are arbitrarily small radii with
+\begin{equation}\label{J:eq:double}
+                   \xi(Q_{r/2})\ge 2^{-d-1}\xi(Q_r)>0 .
+\end{equation}
+In fact at a point of the support where this fails, iteration would
+give $\xi(Q_r)=O(r^{d+1})$. Such points form a $\xi$-null set.
+First bound the constant and the inverse radius threshold by an
+integer and restrict to a bounded region. Subdivide the region
+into cubes of side $a$. Each cube meeting the set lies in a cube
+of half side $2a$ centered on the set, so the total mass is
+$O(a^{-d}a^{d+1})$ as $a\downarrow0$.
+
+Suppose the density is $-1$ at a point with these properties.
+Along the radii of \eqref{J:eq:double}, $\int\phi_r\,d\mu\le
+-c_d\xi(Q_r)$ for small $r$. Indeed the left side is at most $2\mu^+(Q_r)-\xi(Q_{r/2})$, where $\mu^+$ is the
+positive part of $\mu$, and $\mu^+(Q_r)=o(\xi(Q_r))$ at such a point. Choose the constant model with smaller volume
+mismatch. Relative isoperimetry in the cube gives
+\[
+        |Q_r\cap(E\triangle H_0)|
+          \le C\min\big(r^d,p(Q_r)^{d/(d-1)}\big)\le C r p(Q_r).
+\]
+Let $a_r=\xi(Q_r)/r^{d-1}$. If $a_r$ is bounded away from zero
+on a subsequence, take a sufficiently large fixed $w$ in
+\eqref{J:eq:limitcube}. The exponential error is arbitrarily small
+relative to $\xi(Q_r)$ and the mismatch term is $o(\xi(Q_r))$,
+a contradiction. Otherwise take $a_r\to0$ and set
+$w=a_r^{-1/(2(d-1))}$. This choice is made in the limiting
+inequality \eqref{J:eq:limitcube}, already proved for every fixed
+$r,w$. The exponential error is now $o(\xi(Q_r))$. The remaining
+error divided by $\xi(Q_r)$ is bounded by
+\[
+       C w a_r^{1/(d-1)}
+            \left(\frac{p(Q_r)}{\xi(Q_r)}\right)^{d/(d-1)}\to0 .
+\]
+This also contradicts the negative sign, proving the proposition.
+\end{proof}
+
+\section{Separated limits and the optimal value}\label{J:sec:escape}
+
+\begin{proposition}\label{J:prop:profiles}
+Under the assumptions on sets and translations in
+Theorem~\ref{J:th:liminf},
+\[
+        \liminf_{i\to\infty}R_i^{1-d}J(U_i)
+                       \ge b(J)\sum_{j=1}^k P(E_j).
+\]
+\end{proposition}
+\begin{proof}
+Pass to a subsequence realizing the liminf, which may be taken
+finite. Extract the vague limits \eqref{J:eq:vague} simultaneously
+for the $k$ translates, writing $\mu_j$ for the signed limits.
+Proposition~\ref{J:prop:local} gives $\mu_j\ge b(J)|D\ind_{E_j}|$.
+We still have to control the integral outside these translates.
+
+Fix $r>1$ and choose balls with centers $R_i y_{ij}$ and radii
+$a_j$ between $rR_i$ and $2rR_i$, disjoint for large $i$.
+Let $O_i$ be the part of $U_i$ outside the closed balls. We have
+$J(O_i)\ge0$. At each point of $O_i$ compare the two densities
+by Lemma~\ref{J:lem:local}, using distance to the nearest ball.
+Consequently
+\[
+       \int_{O_i} j_{U_i}
+         \ge -C\sum_{j=1}^k\int_{U_i}
+             \exp\big(-c(|x-R_i y_{ij}|-a_j)^2\big)\,dx .
+\]
+Average the radii uniformly. The right-hand cost is at most
+$C k |U_i|/(rR_i)$. The averaged ball indicators in translated,
+rescaled coordinates are the continuous compactly supported
+function $\psi_r=\av_{r<a<2r}\ind_{B_a(0)}$. Thus
+\[
+ \liminf_{i\to\infty} R_i^{1-d}J(U_i)
+       \ge \sum_{j=1}^k\int\psi_r\,d\mu_j-C'k/r .
+\]
+Let $r\to\infty$ to obtain the assertion.
+\end{proof}
+
+We record the compactness argument from \cite[Lemma 5.1]{Asym}
+in the form used here.
+\begin{lemma}\label{J:lem:compact}
+Suppose $Y(U)\ge c D(U)$ for all open sets of finite volume,
+and \eqref{J:eq:profiles} holds for $Y$ in place of $X$ with
+constant $b>0$. For $R_i\to\infty$ and $|U_i|=R_i^d$ we have
+\[
+               \liminf R_i^{1-d}Y(U_i)\ge bP(B).
+\]
+If the scaled values converge to $bP(B)$, the distance in measure
+of $R_i^{-1}U_i$ from the translates of $B$ tends to zero.
+\end{lemma}
+\begin{proof}
+Pass to a subsequence along which the scaled values tend to the
+liminf, assumed finite. For $F_i=R_i^{-1}U_i$ the functions
+$u_i=w_i(R_i\,\cdot)$ in \eqref{J:eq:cut} satisfy
+\[
+ 0\le u_i\le\ind_{F_i},\qquad
+ \|u_i-\ind_{F_i}\|_1=O(R_i^{-1}),\qquad \|\nabla u_i\|_1\le C .
+\]
+On a unit lattice cube $W$, H\"older's inequality and the
+$BV$ embedding give
+\[
+       \int_W u_i^{1+1/d}
+       \le C_d\left(\int_W u_i\right)^{1/d}
+                         \int_W(u_i+|\nabla u_i|).
+\]
+For each small $\delta>0$ at most $1/\delta$ cubes have
+$\int_W u_i\ge\delta$. Summing over the other cubes shows that
+the selected ones capture all but $C\delta^{1/d}+o(1)$ of the
+volume of $F_i$, since
+$\|\ind_{F_i}-u_i^{1+1/d}\|_1\le(1+1/d)\|\ind_{F_i}-u_i\|_1$.
+
+Pass to a subsequence with fixed number of selected cubes and each
+pair of center sequences at bounded or diverging distance. Group
+the cubes by bounded distance and choose one translation per group.
+By local $BV$ compactness a further subsequence gives local limits
+with volumes $v_j$ summing to at most one by separation, and at
+least $1-C\delta^{1/d}$ by the covering. The assumed estimate
+and isoperimetry give
+\[
+ \liminf R_i^{1-d}Y(U_i)
+   \ge bP(B)\sum_j v_j^{1-1/d}
+   \ge bP(B)(1-C\delta^{1/d})(\max_j v_j)^{-1/d}.
+\]
+Letting $\delta\downarrow0$ proves the lower bound.
+
+If equality holds, first fix a translate with a limiting volume
+greater than $1/2$, using the last inequality for small $\delta$.
+On further subsequences use successively smaller tolerances to
+obtain translates with limiting volumes arbitrarily close to one.
+For each such tolerance the new translation must stay at bounded
+distance from the first, since separated limits have volumes
+summing to at most one. After a further subsequence their difference
+converges, so the two limiting sets are translates and have the
+same volume. The first limit therefore has volume one. Local
+convergence is now global and \eqref{J:eq:profiles} for $Y$ gives
+perimeter at most $P(B)$. Equality in isoperimetry identifies the
+ball up to null sets and translation. This reasoning applies to
+every subsequence of a sequence whose scaled values tend to $bP(B)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorems~\ref{J:th:main} and \ref{J:th:liminf}]
+Lemma~\ref{J:lem:compact} applies to $J$ by \eqref{J:eq:coercive}
+and Proposition~\ref{J:prop:profiles}. With \eqref{J:eq:upperJ} this
+gives
+\[
+         \lim_{R\to\infty}R^{1-d}\inf_{|U|=R^d}J(U)=b(J)P(B).
+\]
+Choose any sequence $J_n$ from Lemma~\ref{J:lem:approx} with
+$\eta_n<c_0/2$ tending to zero. Since
+\[
+ (1-\eta_n/c_0)X(U)\le J_n(U)\le(1+\eta_n/c_0)X(U),
+\]
+the lower and upper limits of the corresponding scaled infima
+for $X$ are both between $b(J_n)P(B)/(1+\eta_n/c_0)$ and
+$b(J_n)P(B)/(1-\eta_n/c_0)$ for each $n$. They are positive
+and finite by comparison with $J_1$. It follows that
+\begin{equation}\label{J:eq:constant}
+ s_{\gamma,d}=\lim_{n\to\infty} b(J_n),\qquad
+ \lim_{R\to\infty} R^{1-d}\inf_{|U|=R^d}X(U)=s_{\gamma,d}P(B)
+\end{equation}
+exist independently of the approximations. The same comparison
+with Proposition~\ref{J:prop:profiles} proves \eqref{J:eq:profiles}
+by sending $n$ to infinity. Now use Lemma~\ref{J:lem:compact}
+directly for $X$. Finally, taking $R=\sqrt\lambda$ gives
+\[
+       L_{\gamma,d}|U|\lambda^{\nu+\gamma}-R_\gamma(U,\lambda)
+                         =\lambda^\gamma X(RU).
+\]
+This proves the asserted expansion and convergence. Testing on
+$B$ and using \cite[Theorem 1.1]{JFL} gives the stated upper bound
+on the coefficient.
+\end{proof}
+
+\section{The critical order and loss of concentration below it}
+\label{J:sec:critical}
+
+We consider two classes $\mathcal C$ separately. The first consists
+of all open sets of finite positive volume. The second consists of
+bounded open sets of positive volume for which almost all sections
+by hyperplanes perpendicular to a fixed axis are convex or empty.
+We call the latter sets stacks. Rotation of the axis does not affect
+the optimization. For either class put
+\[
+ C_\sigma=\sup_{U\in\mathcal C}
+       \frac{R_\sigma(U,1)}{L_{\sigma,d}|U|},\qquad
+ \sigma_*=\inf\{\sigma\ge0:C_\sigma=1\}.
+\]
+We call $\sigma_*$ the critical order of the class. Large cubes give $C_\sigma\ge1$, so $C_\sigma=1$ means that the sharp semiclassical inequality \eqref{J:eq:sharp}
+of order $\sigma$ holds for all $U\in\mathcal C$. At order zero this is the non-strict bound
+$R_0(U,\lambda)\le L_{0,d}|U|\lambda^\nu$ for the closed count.
+
+\begin{theorem}\label{J:th:critical}
+Let $d\ge2$. In each of the two classes $0\le\sigma_*<19/20$, and $C_\sigma=1$ precisely
+for $\sigma\ge\sigma_*$. If $\sigma_*$ is the critical order of the class of all open sets of finite positive volume, then
+Theorems~\ref{J:th:main} and \ref{J:th:liminf} hold with the condition $19/20\le\gamma<1$ replaced by
+$\gamma>\sigma_*$. In either class, if $\sigma_*>0$ then
+\[
+ \inf_{U\in\mathcal C}
+ \frac{L_{\sigma_*,d}|U|-R_{\sigma_*}(U,1)}{D(U)}=0 ,
+\]
+where $D(U)=\min_{v\in H^1_0(U)}\int_U(|1-v|^2+|\nabla v|^2)$.
+\end{theorem}
+\begin{proof}
+The free heat bound on the count and the leading asymptotic on
+large cubes give $1\le C_\sigma<\infty$. For $0\le a<\sigma$ put
+$X_a(U,t)=L_{a,d}|U|t^{\nu+a}-R_a(U,t)$. The Aizenman--Lieb identity \cite{AL}, in the form of
+\cite[(4.1)]{FLconvex}, gives
+\begin{equation}\label{J:eq:lift}
+ X_\sigma(U,1)=
+ \frac{\Gamma(1+\sigma)}{\Gamma(1+a)\Gamma(\sigma-a)}
+ \int_0^1 (1-t)^{\sigma-a-1}X_a(U,t)\,dt .
+\end{equation}
+By dilation and the same identity for the sums,
+$C_\sigma$ is nonincreasing. Theorem~1.1 of \cite{Means} gives
+$\sigma_*\le19/20$. Letting the order decrease to $\sigma_*$ at each fixed energy
+that is not an eigenvalue, then approaching each energy from above,
+gives $C_{\sigma_*}=1$, including at $\sigma_*=0$.
+
+As in the upward integration argument of
+\cite[Section~4]{FLconvex}, we compare two positive weights.
+For $a=\sigma_*<\gamma<1$, the nonnegative integrand factor
+$X_a(U,t)$ in \eqref{J:eq:lift} is multiplied by a weight at least
+$(1-t)^{-a}$. Comparison with order one gives
+$X_\gamma(U,1)\ge c_{d,\gamma}X_1(U,1)\ge c'_{d,\gamma}D(U)$.
+For fixed $\gamma\ge1$ this lower bound follows directly from
+\cite[Theorem 3.2]{Means}. This is the only lower bound specific
+to the order needed in the preceding proof. The upper bound in
+\eqref{J:eq:base} follows for every positive order from the count
+bound and its beta integral. Hence the proof for unrestricted open
+sets applies. We do not obtain the same optimization result for stacks,
+since the insertion of cells can destroy convexity of sections.
+
+Finally $X_\sigma(U,1)/D(U)$ is continuous in positive order
+uniformly over $U$ in either class. Indeed the beta densities in
+Lemma~\ref{J:lem:approx}, multiplied by $L_{\sigma,d}$, vary
+continuously in the weighted $L^1$ norm by dominated convergence
+on compact subintervals of positive orders. Use \eqref{J:eq:base}
+for the count. Thus at any positive order a strictly positive
+infimum would persist at slightly smaller orders. Apply this
+observation at $\sigma_*$ if positive and also at $19/20$, where
+\cite[Theorem 6.1]{Means} gives a positive infimum.
+\end{proof}
+
+We next quantify loss of concentration when the sharp bound fails.
+For fixed $\sigma\ge0$, write $C=C_\sigma$, $L'=L_{\sigma,d}$.
+For $|U|=R^d$ put
+\[
+          F=R^{-1}U,\qquad e=C-\frac{R_\sigma(U,1)}{L'R^d}.
+\]
+There exist choices with $e\to0$ as $R\to\infty$. Indeed for
+any given tolerance start with a bounded set within that tolerance
+of $C$. In the unrestricted class one can use bounded exhaustion
+at energy $1+\delta$, scaling back to energy one and sending
+$\delta\downarrow0$. This retains the closed count, also when an eigenvalue equals the energy, by
+compact approximation. Repeat separated translated copies and add
+a cube of the residual volume, placing all pieces over disjoint
+height intervals for stacks.
+
+\begin{theorem}\label{J:th:spread}
+Let $d\ge2$, $\sigma\ge0$ and $a>0$. There is a constant $K_{d,\sigma,a}$ with the following property.
+Let $R\ge8$, let $U$ be a set of volume $R^d$ in one of the two classes, and let
+$C=C_\sigma$, $F=R^{-1}U$ and $e=C-R_\sigma(U,1)/(L_{\sigma,d}R^d)$ for this class.
+In the class of all open sets of finite positive volume every cube $Q$ of side length $2a$ satisfies
+\[
+        C|F\cap Q|\le |Q|+e+K_{d,\sigma,a}R^{-2/3}.
+\]
+For the class of stacks, every ball $B_a$ of radius $a$ satisfies
+\[
+        (C-1)|F\cap B_a|\le e+K_{d,\sigma,a}R^{-2/3}.
+\]
+Consequently, if $\sigma<\sigma_*$, consider sequences of such sets with $e\to0$ and $R\to\infty$. In the first class
+every weak-* limit in $L^\infty$ of translated indicators
+of $F$ is bounded by $1/C<1$. For stacks
+the volumes of $F$ in balls of a fixed radius tend to zero uniformly in the centers.
+\end{theorem}
+
+In particular the non-strict P\'olya bound for the closed
+Dirichlet count on all stacks is equivalent to the existence of
+a sequence of stacks with $R\to\infty$, $e\to0$ at order zero,
+and a fixed positive fraction of the rescaled volume contained in
+some ball of fixed radius, with center allowed to vary. Indeed if
+$C_0=1$ one may use cubes. For $d=2$ the sections are intervals or empty almost everywhere,
+so \cite[Theorem~1.1]{Intervals} already gives the strict
+inequality and the required sequence exists. For $d\ge3$ we
+leave the existence of such a sequence open.
+
+\begin{proof}[Proof of Theorem~\ref{J:th:spread}]
+Set $w=R^{1/3}$ and take $R$ sufficiently large in terms of $d,a$.
+The bounded range is absorbed by enlarging $K_{d,\sigma,a}$.
+For a finite Lipschitz partition $\sum \chi_j^2=1$ on $\Rd$ with
+$\sum|\nabla\chi_j|^2\le C_d/w^2$ and supports inside open regions
+$O_j$, the map $u\mapsto(\chi_j u)_j$ on the Dirichlet form domain
+is an $L^2$ isometry into the direct sum of the form domains on
+$U\cap O_j$. Membership follows by compact approximation.
+The product rule gives an energy increase at most
+$C_d w^{-2}\|u\|^2$. Min--max therefore gives, with $T=1+C_d/w^2$,
+\[
+                 R_\sigma(U,1)\le\sum_j R_\sigma(U\cap O_j,T),
+\]
+also when an eigenvalue equals the energy. For intersections in the class or empty,
+each term is at most $C L' T^{\nu+\sigma}|U\cap O_j|$.
+
+In the unrestricted case take two cutoffs, the cosine and sine of
+$\tfrac\pi2\min(1,\dist(x,RQ)/w)$. Use the open cube with half
+side $aR+2w$ and the exterior of the closed cube of half side
+$aR-w$, both concentric with $RQ$. For the inside term use
+domain monotonicity into the larger cube. On a cube the sharp
+bound with constant one holds by integrating over unit boxes
+below each positive lattice point in the separated eigenvalue
+formula. The outside volume is at most
+$R^d-|U\cap RQ|+O_{d,a}(wR^{d-1})$. The larger cube has volume
+$R^d|Q|+O_{d,a}(wR^{d-1})$. Dividing by $L'R^d$ gives the
+first bound since $w/R=w^{-2}=R^{-2/3}$. The statement for
+weak-* limits follows by differentiation on cubes.
+
+For stacks take coordinates aligned with the axis. In each
+coordinate put a cut on each side of the center of $RB_a$,
+at independent uniform distances between $aR$ and $(a+1)R$.
+Use a three-member partition on each line with sine and cosine
+transitions of width $w$ immediately outside the cuts. The open
+intervals for the supports may extend an extra $w$ past the
+transitions. Products give at most $3^d$ open boxes, some unbounded,
+all preserving section convexity under intersection. The central
+one contains $RB_a$ and has diameter $O_{d,a}(R)$. At each point
+the probability of duplicate coverage is $O_d(w/R)$ by a union
+bound on the coordinates, with bounded multiplicity. Thus some
+choice has $\sum_j|U\cap O_j|\le R^d+O_d(wR^{d-1})$.
+
+For $G$ the intersection with the central box, each transverse
+translation by $z$ changes its indicator in $L^1$ by at most
+$C_{d,a}|z|R^{d-1}$. Indeed the section perimeters are bounded
+by $C_{d,a}R^{d-2}$ by monotonicity of convex surface area, or
+by the two endpoints of an interval. Integrate the translation
+bound over the height interval. Hence \cite[Lemma 4.1]{Means}
+applied with the stack axis gives
+\[
+        R_0(G,t)\le L_{0,d}|G|t^\nu+C_{d,a}R^{d-1}t^{\nu-1/2}
+                          \qquad (t>0).
+\]
+By beta integration if $\sigma>0$, we obtain
+$R_\sigma(G,T)\le L'|G|T^{\nu+\sigma}+O_{d,\sigma,a}(R^{d-1})$.
+Use $C$ on all other boxes. This saves at least
+$(C-1)L' |G|$ up to errors of order $wR^{d-1}+R^d/w^2$.
+Now $|G|\ge R^d|F\cap B_a|$, giving the result.
+\end{proof}
+
+\section{Individual ranks and the equal-volume ball}\label{J:sec:ranks}
+
+Let $V=|U|$ and $\Sigma=P(B_V)$ for a ball $B_V$ of volume $V$.
+Put
+\[
+ L_0=L_{0,d},\qquad P_y=\left(\frac{y}{L_0 V}\right)^{1/\nu},
+ \qquad A_\sigma=\frac{L_{\sigma,d-1}}{4L_{\sigma,d}},\qquad
+ q(y)=\frac{A_0\Sigma}{V\sqrt{P_y}} .
+\]
+Thus $q(y)$ is a dimensional constant times $y^{-1/d}$, and $j q(j)=
+\tfrac14 L_{0,d-1}\Sigma P_j^{\nu-1/2}$ is the second term
+predicted for the eigenvalue count of the ball $B_V$ at energy $P_j$. Set
+\[
+ F_\sigma(t)=V-\frac{R_\sigma(U,t)}{L_{\sigma,d}t^{\nu+\sigma}},
+ \qquad H(t)=L_{1,d}t^{\nu+1}F_1(t).
+\]
+In particular $F_0(t)=F_U(t)$.
+
+\begin{theorem}\label{J:th:blocks}
+Let $d\ge2$ and $0<\epsilon<1/2$. For every real $N$ sufficiently large in
+terms of $d,\epsilon$ alone, and every open set $U\subset\Rd$ of finite
+positive volume $V$, let $\Sigma$ be the perimeter of a ball of volume $V$, let $P_y=(y/(L_{0,d}V))^{2/d}$ be the Weyl
+prediction for the eigenvalue of rank $y$, and let
+$q(y)=\frac{L_{0,d-1}}{4L_{0,d}}\,\Sigma/(V\sqrt{P_y})$. Then there are at least $\epsilon^2 N/2^{30}$
+integers $j$ in $[2^{-21}\epsilon^2 N,N]$ with
+\begin{equation}\label{J:eq:rank}
+        \lambda_j(U)>P_{j(1+(1-\epsilon)q(j))}.
+\end{equation}
+They can be chosen in disjoint blocks of at least
+$c_{d,\epsilon}N^{1-1/d}$ consecutive ranks each, where $c_{d,\epsilon}>0$ depends only on $d$ and $\epsilon$. For each of these $j$, all $t$ in the
+closed interval between $P_j$ and the right side of
+\eqref{J:eq:rank} and all $\sigma\ge0$ we have $R_\sigma(U,t)<\sum_{n\ge1}(t-P_n)_+^\sigma$, where for
+$\sigma=0$ the right side is the number of $n\ge1$ with $P_n\le t$.
+Moreover for these $j$ and $t$, with $F_\sigma$ and $A_\sigma$ as above,
+\begin{equation}\label{J:eq:portion}
+              F_\sigma(t)\ge(\epsilon/8) A_\sigma\Sigma/\sqrt t
+                                      \qquad(0\le\sigma\le1).
+\end{equation}
+\end{theorem}
+
+The positive proportion in \cite[Theorem 9.1]{Means} applies to
+a fixed ratio of endpoints with a smaller guaranteed improvement
+in terms of volume alone. Here we adapt that argument, which uses energies where a running maximum increases, to
+approach the full ball correction, allowing the proportion and the
+ratio of endpoints to depend on the tolerance. We use the known
+second term for order two from \cite{Asym}. No identification of
+the coefficient in Theorem~\ref{J:th:main} is needed.
+
+\begin{proof}
+Write $\rho=\nu+1/2$, $a=\epsilon/8$, $T=P_N$ and
+\[
+            G(t)=\frac{L_0 A_0\Sigma}{\rho}t^\rho .
+\]
+By \cite[Theorem 1.2(i),(iii)]{Asym} at order two, for all
+sufficiently large $N$,
+\begin{equation}\label{J:eq:aver}
+               \int_0^T H(t)\,dt\ge (1-a/2)\int_0^T G(t)\,dt .
+\end{equation}
+Indeed twice the first integral is the unnormalized order-two deficit,
+and twice the second integral is
+$\tfrac14 L_{2,d-1}\Sigma T^{\nu+3/2}$. On scaling to volume one
+the cutoff becomes $(N/L_0)^{1/\nu}$ independently of $U$.
+We prove the rest assuming only \eqref{J:eq:aver}. In particular,
+if that inequality holds with $\Sigma$ multiplied by a factor in
+$[1,2]$, the conclusions hold with the same replacement throughout
+$G,q$ and \eqref{J:eq:portion}, at a uniform threshold.
+
+\paragraph{Record energies.}
+For $0<x\le1$ put $E=P_{Nx}=T x^{1/\nu}$ and
+\[
+ f(x)=\frac{H(E)-(1-a)G(E)}{\sqrt x},\qquad
+ f(0)=0,\qquad m(x)=\max_{0\le y\le x} f(y).
+\]
+These functions are continuous and locally Lipschitz off zero,
+since $0<H(E)\le 7x H(T)$ by \cite[(9.3)]{Means}. Writing
+$A=H(T)$, we obtain
+\[
+ m(1)\ge \max\left(A-G(T),\ \frac a2\frac{\nu/2+1}{\rho+1}G(T)\right)
+            \ge aA/8.
+\]
+For the second entry integrate
+$H(t)-(1-a)G(t)\le m(1)(t/T)^{\nu/2}$ using \eqref{J:eq:aver}.
+For the last inequality distinguish $A\ge 2G(T)$ and $A<2G(T)$.
+At $x_0=(a/112)^2$ we have
+$m(x_0)\le7\sqrt{x_0}A=aA/16$.
+
+Let $\mathcal R$ consist of $x\in(x_0,1)$ where $E$ is off the
+spectrum, both derivatives exist and $m'>0$. There $m=f>0$ and
+$m'=f'$ since $m$ is locally constant where $m>f$. Thus $x$ is a record of $f$, that is, $f(y)\le f(x)$ for $0\le y\le x$.
+As $H'(E)=L_0 E^\nu F_0(E)$,
+\[
+       m'(x)\le x^{-1/2}\frac{L_0 T^\nu E}{\nu}F_0(E)
+                         \le64 A x^{-1/2}.
+\]
+The last step uses $F_0(E)\le32D_U((d+2)/(12E))\le
+32(T/E)F_1(T)$ from \cite[Theorems 8.1 and 3.2]{Means}
+and variational scaling. Since the omitted spectral thresholds
+have measure zero,
+\begin{equation}\label{J:eq:many}
+ \frac{aA}{16}\le64 A\int_{\mathcal R}x^{-1/2}\,dx
+       \le128 A\sqrt{|\mathcal R|},\qquad
+                  |\mathcal R|\ge\epsilon^2/2^{28}.
+\end{equation}
+
+\paragraph{All orders through one.}
+For $x\in\mathcal R$ write $z=Nx$, $E=P_z$ and
+\[
+ Z=F_1(E)-(1-a)A_1\Sigma/\sqrt E>0,\qquad
+ J_*(t)=(1-a)G(t)+(t/E)^{\nu/2}\big(H(E)-(1-a)G(E)\big).
+\]
+Indeed $G(E)=L_{1,d}A_1\Sigma E^\rho$.
+This record property gives $H(t)\le J_*(t)$ for $0<t<E$, with equality
+at $0,E$, and $H'(E)\ge J_*'(E)$. We deduce
+\begin{equation}\label{J:eq:at}
+ F_\sigma(E)\ge(1-a)A_\sigma\Sigma/\sqrt E+Z/4
+                                      \qquad(0\le\sigma\le1).
+\end{equation}
+Use the derivative at order zero. At positive orders integrate
+$(H-J_*)'$ against $\sigma(E-t)^{\sigma-1}$. This integral is
+nonnegative by parts since the weight is nondecreasing and
+$H-J_*=O(E-t)$ at $E$. The beta integral for $G'$ gives the
+first term after normalization. For $Z$ the coefficient is
+\[
+ \frac{\Gamma(1+\nu/2)\Gamma(\nu+1+\sigma)}
+      {\Gamma(\nu/2+\sigma)\Gamma(\nu+2)}
+     \ge\frac{\nu}{2(\nu+1)}\ge1/4
+\]
+by log convexity of gamma, with the value at zero given by the
+derivative calculation.
+
+\paragraph{Persistence and rounding.}
+Write $q=q(z)$ and take integers $j$ in
+\begin{equation}\label{J:eq:piece}
+   [z(1-(1-\epsilon/2)q),\ z(1-(1-3\epsilon/4)q)] .
+\end{equation}
+By \eqref{J:eq:at} at zero, $j>R_0(U,P_z)$.
+Since $y q(y)$ increases, $j(1+(1-\epsilon)q(j))\le z$,
+proving \eqref{J:eq:rank}.
+
+Let $j\le y\le z$, $r=P_y/E$ and $u=1-r^\nu\le(1-\epsilon/2)q$.
+For $0<\sigma\le1$ each eigenvalue $\lambda\le rE$ supplies an
+increase of at least $\sigma(1-r)E^\sigma$ to the Riesz sum from
+$rE$ to $E$, by integrating the derivative and using $\lambda\ge0$.
+At zero order use monotonicity. Since $L_{\sigma,d}\le L_0$,
+\[
+ r^{\nu+\sigma}F_\sigma(P_y)\ge
+ F_\sigma(E)-V(1-r^{\nu+\sigma})
+                  +\sigma(1-r)V R_0(U,P_y)/z .
+\]
+Here $V R_0(U,P_y)/z=r^\nu(V-F_0(P_y))$. For large $N$ take
+$q\le\epsilon/1024$ uniformly on $z\ge x_0 N$, so $r\ge1/2$.
+Using $1-r^\sigma\le\sigma(1-r)/r$, $1-r\le u\le q$ and
+$F_0(P_y)\le32 F_1(E)/r$, the amount subtracted from $F_\sigma(E)$
+is bounded by
+\begin{align*}
+ V u+\sigma r^\nu(1-r)\big(V(1/r-1)+F_0(P_y)\big)
+   &\le V u+2Vq^2+32 q F_1(E)\\
+   &\le (1-\epsilon/2)Vq+46Vq^2+32q Z ,
+\end{align*}
+where $A_1/A_0=(\nu+1)/\rho\le4/3$. In \eqref{J:eq:at}
+the surplus $Z/4$ absorbs $32qZ$. Since $A_\sigma\ge A_0$
+by log convexity, the remaining lower bound is at least
+$(\epsilon/4) A_\sigma\Sigma/\sqrt E$. This gives
+\eqref{J:eq:portion} at $P_y$. For large $N$ the unnormalized deficit
+then exceeds $P_y^\sigma$ uniformly, since
+$y q(y)\ge c_{d,\epsilon}N^{1-1/d}$ and
+$L_{\sigma,d}\ge L_{1,d}$ through order one. This covers the
+integral-to-sum error by monotonicity of the Weyl summand,
+including the closed count. For higher orders apply
+\cite[Theorem 7.1]{Means}.
+
+Each interval \eqref{J:eq:piece} lies in $[x_0 N/2,N]$ and has
+length $\epsilon z q(z)/4\ge c_{d,\epsilon} N^{1-1/d}$.
+Its left endpoint has derivative at least $1/2$ in $z$.
+Thus the union of these intervals has length at least
+$N|\mathcal R|/2$, and each component contributes at least
+half its length in integers for large $N$. Now use
+\eqref{J:eq:many} and $x_0/2\ge2^{-21}\epsilon^2$.
+\end{proof}
+
+\subsection{A strict comparison with individual eigenvalues of the ball}
+
+For a set of finite positive volume write
+\[
+            \mathcal A(U)=\inf_{x\in\Rd}|U\triangle(B_V+x)|/V.
+\]
+This is the Fraenkel asymmetry, with the symmetric difference
+normalized by the volume.
+
+\begin{corollary}\label{J:cor:stable}
+Let $d\ge2$. There is a constant $c_d>0$ with the following property.
+If $0<\delta\le 2$, and $U\subset\Rd$ is an open set of finite positive volume $V$ with $\mathcal A(U)\ge\delta$, then for
+all $N\ge N_0(d,\delta)$ at least $c_d\delta^4 N$ integers
+$j\le N$ satisfy
+\[
+          \lambda_j(U)>
+             \lambda_{j+\lfloor c_d\delta^2 j^{1-1/d}\rfloor}(B_V),
+\]
+where $B_V$ is a ball of volume $V$.
+They can be chosen in disjoint blocks of at least
+$c_{d,\delta}N^{1-1/d}$ consecutive integers each, where $c_{d,\delta}>0$ depends only on $d$ and $\delta$.
+\end{corollary}
+
+\begin{proof}
+Normalize volume to one. For some $c>0$ depending only on $d$
+we first show
+\[
+ \liminf_{T\to\infty}\ \inf_{\substack{|U|=1\\\mathcal A(U)\ge\delta}}
+ \frac{L_{2,d}T^{\nu+2}-R_2(U,T)}
+      {\tfrac14 L_{2,d-1}P(B)T^{\nu+3/2}}\ge 1+c\delta^2.
+\]
+Take a sequence realizing a finite lower limit. By
+Theorem~\ref{J:th:critical} at order two and the identification
+$s_{2,d}=L_{2,d-1}/4$ in \cite[Theorem 1.2]{Asym}, the
+ratio in the limit is at least
+$\sum_j P(E_j)/P(B)$ for any finite collection of separated
+profiles. Here the rescaling in Theorem~\ref{J:th:liminf}
+uses $R=\sqrt T$ on the dilated sets $RU$. As in
+Lemma~\ref{J:lem:compact}, on subsequences we may take the sum of
+the profile volumes $v_j$ arbitrarily close to one.
+
+If $v=\max v_j\le1-\delta/4$, isoperimetry gives the lower
+bound $v^{-1/d}\sum_j v_j$. Since
+$(1-\delta/4)^{-1/d}\ge1+\delta/(4d)$, this suffices in the
+limit. Otherwise let $E$ have the largest volume $v$.
+Local convergence on every translated unit-volume ball in those
+coordinates gives $|E\triangle(B+y)|\ge\delta-(1-v)$ for every $y$,
+by convergence of the intersection volumes. Comparing concentric
+balls of volumes one and $v$ gives
+$v\mathcal A(E)\ge\delta-2(1-v)\ge\delta/2$.
+By quantitative isoperimetry \cite[Theorem 1.1]{FMP}, where the asymmetry is $\omega_d\mathcal A$ with the volume $\omega_d$ of the unit ball,
+\[
+             P(E)\ge P(B)v^{1-1/d}(1+c'_d\delta^2).
+\]
+Use ordinary isoperimetry for the other profiles.
+Since $v>1/2$ and $\sum_j v_j^{1-1/d}\ge\sum_j v_j$, this
+also proves the asserted lower limit as the captured volume
+tends to one.
+
+Choose $s=c\delta^2/2$, reducing $c$ so $s\le1/4$.
+For all sufficiently large $N$, \eqref{J:eq:aver} holds with
+$\Sigma$ replaced by $(1+s)\Sigma$ and $\epsilon=s/4$.
+Thus Theorem~\ref{J:th:blocks} gives the stated number and type of
+blocks with
+\[
+       \lambda_j(U)>P_{j(1+(1+s/2)q(j))}
+\]
+using the original $q$. The two-term counting law for the ball,
+\cite[Theorem 1]{Disk} for $d=2$ and \cite[Theorem 1.1]{Ball} for $d\ge3$, gives
+\[
+ R_0(B,P_y)=y-(1+o(1))y q(y)\qquad(y\to\infty).
+\]
+At $y=j(1+(1+s/2)q(j))$ this is at least
+$j+(s/4)j q(j)$ for large $j$ at fixed $s$, since
+$y q(y)/(j q(j))\to1$. All selected $j$ tend uniformly to
+infinity. Reducing $c_d$ to cover both constants proves the claim.
+\end{proof}
+
+\section*{Acknowledgments}
+This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author assumes full responsibility for the correctness of this manuscript.
+
+\begin{thebibliography}{99}
+\bibitem{Alexa} A. Alexa, \emph{A dynamical approach to the Berezin--Li--Yau inequality}, \href{https://arxiv.org/abs/2512.08966v4}{arXiv:2512.08966v4} (2026), accepted for publication in J. Funct. Anal., \href{https://doi.org/10.1016/j.jfa.2026.111577}{doi:10.1016/j.jfa.2026.111577}. We cite the numbering of arXiv v4.
+\bibitem{BLNP} D. Bucur, J. Lamboley, M. Nahon and R. Prunier, \emph{Sharp quantitative stability of the Dirichlet spectrum near the ball}, \href{https://arxiv.org/abs/2304.10916v2}{arXiv:2304.10916v2} (2025).
+\bibitem{FL} R. L. Frank and S. Larson, \emph{An asymptotic shape optimization problem for Riesz means of Laplace eigenvalues}, \href{https://arxiv.org/abs/2604.18262v1}{arXiv:2604.18262v1} (2026).
+\bibitem{Asym} D. Goel, \emph{Fixed-volume shapes minimizing the sum of the first $N$ Dirichlet eigenvalues converge to a ball as $N$ grows}, \href{https://hexagonmath.org/2612.07153v1}{Hexagon 2612.07153v1} (2026).
+\bibitem{AL}
+M. Aizenman and E. H. Lieb, \emph{On semiclassical bounds for eigenvalues of
+Schr\"odinger operators}, Phys. Lett. A \textbf{66} (1978), 427--429.
+\bibitem{Caniato}
+R. Caniato, \emph{De Giorgi's structure theorem}, ETH Z\"urich
+lecture notes, 12 March 2020,
+\href{https://metaphor.ethz.ch/x/2020/fs/401-4530-20L/riccardo.pdf}{Section 3}.
+\bibitem{JFL}
+R. L. Frank and S. Larson, \emph{Riesz means asymptotics for
+Dirichlet and Neumann Laplacians on Lipschitz domains},
+Invent. Math. \textbf{241} (2025), 999--1079.
+\href{https://arxiv.org/abs/2407.11808v3}{arXiv:2407.11808v3}.
+\bibitem{FLconvex}
+R. L. Frank and S. Larson, \emph{Semiclassical inequalities for
+Dirichlet and Neumann Laplacians on convex domains},
+\href{https://doi.org/10.1002/cpa.70019}{Comm. Pure Appl. Math.
+\textbf{79} (2026), 762--822}. Numbering follows
+\href{https://arxiv.org/abs/2410.04769v2}{arXiv:2410.04769v2}.
+\bibitem{Means} D. Goel, \emph{A Positive Fraction of Every Drum's Modes Obeys P\'olya's (1954) Conjecture, and So Do All Riesz Means from Order 19/20}, Zenodo (2026), \href{https://doi.org/10.5281/zenodo.25660977}{doi:10.5281/zenodo.25660977}.
+\bibitem{Intervals} D. Goel, \emph{P\'olya's (1954) Drum Conjecture Holds for Every Solid Stacked from Round Disks, Including Every 3D Ellipsoid}, Zenodo (2026), \href{https://doi.org/10.5281/zenodo.25649530}{doi:10.5281/zenodo.25649530}.
+\bibitem{Disk}
+Y. Colin de Verdi\`ere, \emph{On the remainder in the Weyl formula
+for the Euclidean disk}, \href{https://arxiv.org/abs/1104.2233v2}{arXiv:1104.2233v2}.
+\bibitem{FMP}
+N. Fusco, F. Maggi and A. Pratelli, \emph{The sharp quantitative
+isoperimetric inequality}, Ann. of Math. \textbf{168} (2008),
+\href{https://annals.math.princeton.edu/wp-content/uploads/annals-v168-n3-p06.pdf}{941--980}.
+\bibitem{Ball}
+J. Guo, \emph{A note on the Weyl formula for balls in $\Rd$},
+\href{https://arxiv.org/abs/1910.01371v1}{arXiv:1910.01371v1}.
+\end{thebibliography}
+
+\end{document}

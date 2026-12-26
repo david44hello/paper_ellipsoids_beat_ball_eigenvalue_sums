@@ -1,12 +1,12 @@
 cff-version: 1.2.0
 message: "If you cite this preprint, please use the metadata below."
-title: "Ellipsoids Beat the Ball at Almost Every Dirichlet Eigenvalue Sum up to Any Large Cutoff in 3D and Higher"
+title: "Drums with the Best Tone Averages Become Round, yet in 3D and Higher Ellipsoids Beat the Ball at Almost Every Eigenvalue Sum"
 type: article
 authors:
   - family-names: "Goel"
     given-names: "Dave"
     orcid: "https://orcid.org/0009-0008-7568-1943"
-version: "v1"
+version: "v2"
 date-released: 2026-12-26
 doi: "10.5281/zenodo.25651651"
 repository-code: "https://github.com/david44hello/paper_ellipsoids_beat_ball_eigenvalue_sums"
