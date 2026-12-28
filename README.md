@@ -1,9 +1,9 @@
 # Drums with the Best Tone Averages Become Round, yet in 3D and Higher Ellipsoids Beat the Ball at Almost Every Eigenvalue Sum
 
 **Author:** Dave Goel ([ORCID 0009-0008-7568-1943](https://orcid.org/0009-0008-7568-1943))  
-**Version:** `v2` (2026-12-26)  
+**Version:** `v3` (2026-12-28)  
 **Permanent record:** https://mathpreprints.org/QHQMS.ZRJGD  
-**Preprint (Zenodo, v2):** https://doi.org/10.5281/zenodo.25666509  
+**Preprint (Zenodo, v3):** https://doi.org/10.5281/zenodo.25708388  
 **All versions (Zenodo):** https://doi.org/10.5281/zenodo.25651651
 
 ## Abstract
@@ -22,8 +22,8 @@ Blog & proof news: https://mathpreprints.org/u/davegoel/lean/repo/paper_ellipsoi
 
 ## Contents
 
-- `paper/ellipsoids_beat_ball_eigenvalue_sums_v2.pdf`: the paper (v2, 23 pages).
-- `paper/ellipsoids_beat_ball_eigenvalue_sums_v2.tex`: its LaTeX source.
+- `paper/ellipsoids_beat_ball_eigenvalue_sums_v3.pdf`: the paper (v3, 23 pages).
+- `paper/ellipsoids_beat_ball_eigenvalue_sums_v3.tex`: its LaTeX source.
 - `lean/`: the Lean 4 formalization (see [`lean/README.md`](lean/README.md) and [`lean/CLAIM_MAP.tsv`](lean/CLAIM_MAP.tsv)).
 - `LICENSE`, `NOTICE`, `third_party/`: license terms and preserved third-party/earlier-source attributions.
 - `SHA256SUMS`: checksums of the files.
