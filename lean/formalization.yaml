@@ -1,0 +1,319 @@
+version: v0.4
+project:
+  name: Dirichlet eigenvalue sums on ellipsoids, flow derivatives and high-energy shape optimization given spectral, heat and geometric inputs
+  description: Eight comparison statements cover nine main results of version 2, all given explicit outside hypotheses. In dimensions at least three Theorem 1.1 gives two exceptional-rank bounds for ellipsoids beating the unit ball. Theorem 1.2 gives a gain and a negative initial derivative at fixed regular energy for an ellipsoid chosen at each selected energy in a positive fraction of every sufficiently large band. Theorem 6.1 concerns a planar third harmonic and the tenth gap. In dimensions at least two Theorems 7.1 and 7.2 give a two-term expansion of the unit-volume supremum, convergence in measure up to translation to a ball for near-optimizers and a lower bound for nonempty finite families of profiles with diverging centers for orders from 19/20 inclusive to one exclusive. Theorem 12.1 gives two critical thresholds and an extension above the unrestricted threshold. Theorem 12.2 gives spreading estimates. At subcritical orders, for admissible sequences with R tending to infinity and normalized shortfall tending to zero, it bounds each weak-star limit of translated rescaled indicators almost everywhere in the unrestricted class and gives uniform local vanishing for rescaled stacks. Theorem 13.1 and Corollary 13.2 select blocks of improved eigenvalue ranks at large cutoffs, with a positive asymmetry threshold for comparison with the ball. The assumptions include separated ball modes, Bessel and Weyl laws, spectral and shape differentials, disk perturbation formulas, Riesz estimates, heat kernel and bridge identities, localization, measure differentiation and perimeter theory. The library derives the quantitative comparisons and the common surface coefficient from those inputs.
+  authors: [Dave Goel]
+  license: CC-BY-NC-SA-4.0
+  responsible_maintainers: [Dave Goel]
+classification:
+  arxiv: [math.SP, math.AP]
+  msc2020: [35P15, 35P20, 49Q10]
+sources:
+- title: "Drums with the Best Tone Averages Become Round, yet in 3D and Higher Ellipsoids Beat the Ball at Almost Every Eigenvalue Sum"
+  authors: ["Dave Goel"]
+  id: "10.5281/zenodo.25651651"
+  type: paper
+  location: https://doi.org/10.5281/zenodo.25651651
+  relationship: formalizes
+  note: "2026. Version 2, DOI 10.5281/zenodo.25666509, provides the numbering for all nine results."
+- title: "A Positive Fraction of Every Drum's Modes Obeys Pólya's (1954) Conjecture, and So Do All Riesz Means from Order 19/20"
+  authors: ["Dave Goel"]
+  id: "10.5281/zenodo.25660977"
+  type: paper
+  location: https://doi.org/10.5281/zenodo.25660977
+  relationship: other
+  note: "2026. Means, version 2. Theorems 3.2 and 6.1 and Corollaries 3.3 and 8.3 supply the variational, trace and count comparisons for 7.1, 7.2 and 12.1. Lemma 4.1 gives ShiftCount in 12.2. Theorems 3.2, 7.1 and 8.1 and (9.3) supply the record and discrete bounds for 13.1 and 13.2. Corollary 13.2 also uses the order-one variational bounds."
+- title: "Fixed-volume shapes minimizing the sum of the first N Dirichlet eigenvalues converge to a ball as N grows"
+  authors: ["Dave Goel"]
+  id: "https://hexagonmath.org/2612.07153v1"
+  type: paper
+  location: https://hexagonmath.org/2612.07153v1
+  relationship: other
+  note: "2026. Shapes, Theorem 1.2 and (4.4). The order-two comparison supplies ShapesTwoLower for 7.1, 7.2, 12.1 and 13.2, and the order-two asymptotic supplies ShapesTwo for 13.1."
+- title: "Riesz means asymptotics for Dirichlet and Neumann Laplacians on Lipschitz domains"
+  authors: ["R. L. Frank","S. Larson"]
+  id: "arXiv:2407.11808v3"
+  type: paper
+  location: https://arxiv.org/abs/2407.11808v3
+  relationship: other
+  note: "2025. The two-term Dirichlet formula on a ball of volume one supplies BallAsymptotic in 7.1, 7.2 and 12.1. The leading term on balls is used in 12.1 and 12.2, with the ordinary Weyl law at order zero."
+- title: "On semi-classical bounds for eigenvalues of Schrödinger operators"
+  authors: ["M. Aizenman","E. H. Lieb"]
+  id: "10.1016/0375-9601(78)90385-7"
+  type: paper
+  location: https://doi.org/10.1016/0375-9601(78)90385-7
+  relationship: other
+  note: "1978. The beta integral for raising the Riesz order gives LiftIdentity, applied to the energy deficit in 7.1, 7.2, 12.1 and 12.2."
+- title: "A note on the Weyl formula for balls in ℝᵈ"
+  authors: ["J. Guo"]
+  id: "arXiv:1910.01371v1"
+  type: paper
+  location: https://arxiv.org/abs/1910.01371v1
+  relationship: other
+  note: "2019 preprint. Section 3 and Theorem 1.1. Separated frequencies of the ball, WeylEigenvalue in 1.1, WeylRemainder in 1.2, and UnitBallCounting in 13.2 for dimensions at least three."
+- title: "On the remainder in the Weyl formula for the Euclidean disk"
+  authors: ["Y. Colin de Verdière"]
+  id: "arXiv:1104.2233v2"
+  type: paper
+  location: https://arxiv.org/abs/1104.2233v2
+  relationship: other
+  note: "2011 preprint. Theorem 1 provides the lower side of the planar two-term ball count in UnitBallCounting for 13.2."
+- title: "Continuous wavelet transforms on n-dimensional spheres"
+  authors: ["I. Iglewska-Nowak"]
+  id: "arXiv:1803.02220"
+  type: paper
+  location: https://arxiv.org/abs/1803.02220
+  relationship: other
+  note: "2018 preprint. Equations (2)–(5). The separated basis and addition formula supply the angular distributions in SeparatedData for 1.1 and 1.2."
+- title: "Upper and lower bounds for normal derivatives of Dirichlet eigenfunctions"
+  authors: ["A. Hassell","T. Tao"]
+  id: "arXiv:math/0202140"
+  type: paper
+  location: https://arxiv.org/abs/math/0202140
+  relationship: other
+  note: "2002 preprint. Equations (2.1) and (2.4). Rellich applied to coordinate and dilation fields for 1.1 and 1.2, also used for AxialVariation."
+- title: "NIST Digital Library of Mathematical Functions"
+  authors: ["National Institute of Standards and Technology"]
+  id: "https://dlmf.nist.gov/"
+  type: book
+  location: https://dlmf.nist.gov/
+  relationship: other
+  note: "Online reference. Sections 18.3 and 18.9 for MonicFamily in 1.1 and 1.2. Sections 10.2, 10.4, 10.6, 10.16 and 10.21 for the Bessel series, recurrences, signed orders and zero properties in 1.1, 1.2 and 6.1."
+- title: "New eigenvalue estimates involving Bessel functions"
+  authors: ["F. El Chami","N. Ginoux","G. Habib"]
+  id: "arXiv:1908.02566"
+  type: paper
+  location: https://arxiv.org/abs/1908.02566
+  relationship: other
+  note: "2019 preprint. Remark 3.9 supplies the first positive zero estimate in RootBounds for 1.1 and 1.2."
+- title: "Higher Monotonicity Properties of Certain Sturm-Liouville Functions. III"
+  authors: ["L. Lorch","M. E. Muldoon","P. Szegő"]
+  id: "10.4153/CJM-1970-142-1"
+  type: paper
+  location: https://doi.org/10.4153/CJM-1970-142-1
+  relationship: other
+  note: "1970. Page 1240, monotonicity of spacings combined with their limit for RootBounds in 1.1 and 1.2 and DiskZeroLaws in 6.1."
+- title: "The volume preserving mean curvature flow near spheres"
+  authors: ["J. Escher","G. Simonett"]
+  id: "10.1090/S0002-9939-98-04727-3"
+  type: paper
+  location: https://doi.org/10.1090/S0002-9939-98-04727-3
+  relationship: other
+  note: "1998. Equations (2.5)–(2.6) at radius one, in the sum-of-curvatures convention on mean-zero data. AxialVariation in 1.2 and CircularVariation in 6.1 use the linearization also argued in the paper."
+- title: "Critical points of the symmetric functions of the eigenvalues of the Laplace operator and overdetermined problems"
+  authors: ["P. D. Lamberti","M. Lanza de Cristoforis"]
+  id: "10.2969/jmsj/1145287100"
+  type: paper
+  location: https://doi.org/10.2969/jmsj/1145287100
+  relationship: other
+  note: "2006, Theorems 2.6 and 2.32 and the boundary variation formulas in Section 2. Cluster derivatives in 1.2 and 6.1, and stationarity on the disk for CircularVariation in 6.1."
+- title: "The eigenvalues of the Laplacian with Dirichlet boundary condition in ℝ² are almost never minimized by disks"
+  authors: ["A. Berger"]
+  id: "10.1007/s10455-014-9446-9"
+  type: paper
+  location: https://doi.org/10.1007/s10455-014-9446-9
+  relationship: other
+  note: "2015. Lemmas 1 and 2, equations (17) and (18), pp. 291–292. BergerLaw in 6.1 uses the normalized even Fourier perturbation when the coefficient at twice the angular order vanishes."
+- title: "Bounded multiplicity for eigenvalues of a circular vibrating clamped plate"
+  authors: ["Y. Lvovsky","D. Mangoubi"]
+  id: "arXiv:1907.12855"
+  type: paper
+  location: https://arxiv.org/abs/1907.12855
+  relationship: other
+  note: "2019 preprint. Section 1.1 recalls the Dirichlet disk spectrum and Bourget’s theorem for DiskSeparation and BesselTable in 6.1."
+- title: "The Strong Isoperimetric Inequality of Bonnesen"
+  authors: ["A. Treibergs"]
+  id: "https://www.math.utah.edu/~treiberg/isoperim/Bonn.pdf"
+  type: paper
+  location: https://www.math.utah.edu/~treiberg/isoperim/Bonn.pdf
+  relationship: other
+  note: "2006. Page 3, the estimate for planar convex domains of area pi used in Bonnesen for 6.1."
+- title: "Heat content asymptotics with singular data"
+  authors: ["M. van den Berg","P. Gilkey"]
+  id: "10.1088/1751-8113/45/37/374027"
+  type: paper
+  location: https://doi.org/10.1088/1751-8113/45/37/374027
+  relationship: other
+  note: "2012. Printed page 7 above (8). The equal-endpoint bridge survival formula supplies the bounded-domain diagonal in Brownian for 7.1, 7.2 and 12.1."
+- title: "Estimates of heat kernels on Riemannian manifolds"
+  authors: ["A. Grigor’yan"]
+  id: "https://www.math.uni-bielefeld.de/~grigor/noteps.pdf"
+  type: paper
+  location: https://www.math.uni-bielefeld.de/~grigor/noteps.pdf
+  relationship: other
+  note: "1999. Definition 2.2 and the following discussion give minimality among nonnegative fundamental solutions in Brownian for 7.1, 7.2 and 12.1."
+- title: "The sharp quantitative isoperimetric inequality"
+  authors: ["N. Fusco","F. Maggi","A. Pratelli"]
+  id: "10.4007/annals.2008.168.941"
+  type: paper
+  location: https://doi.org/10.4007/annals.2008.168.941
+  relationship: other
+  note: "2008. Theorem 1.1 with a dimensional change of constant for the normalized asymmetry in QuantitativeIso for 7.1, 7.2, 12.1 and 13.2."
+- title: "Isoperimetric clusters in homogeneous spaces via concentration compactness"
+  authors: ["M. Novaga","E. Paolini","E. Stepanov","V. M. Tortorelli"]
+  id: "arXiv:2112.08170"
+  type: paper
+  location: https://arxiv.org/abs/2112.08170
+  relationship: other
+  note: "2021 preprint. Theorems 3.1 and 3.3 with integer translations and retention of a finite family of profiles for BVConcentration in 7.1, 7.2, 12.1 and 13.2."
+- title: "De Giorgi’s structure theorem"
+  authors: ["R. Caniato"]
+  id: "https://metaphor.ethz.ch/x/2020/fs/401-4530-20L/riccardo.pdf"
+  type: paper
+  location: https://metaphor.ethz.ch/x/2020/fs/401-4530-20L/riccardo.pdf
+  relationship: other
+  note: "2020. Section 3 for the perimeter measure, tangent half-spaces and density in PerimeterStructure for 7.1, 7.2 and 12.1."
+- title: "Weighted fractional Poincaré inequalities via isoperimetric inequalities"
+  authors: ["K. Myyryläinen","C. Pérez","J. Weigt"]
+  id: "10.1007/s00526-024-02813-6"
+  type: paper
+  location: https://doi.org/10.1007/s00526-024-02813-6
+  relationship: other
+  note: "2024. Lemma 2.2 for the relative isoperimetric inequality on cubes in PerimeterStructure for 7.1, 7.2 and 12.1."
+- title: "Introduction to Geometric Measure Theory"
+  authors: ["L. Simon"]
+  id: "https://web.stanford.edu/class/math285/ts-gmt.pdf"
+  type: book
+  location: https://web.stanford.edu/class/math285/ts-gmt.pdf
+  relationship: other
+  note: "2014, Chapter 1, Theorem 4.16. Use compactness and regularity of positive measures for VagueSelection in 7.1, 7.2 and 12.1. The source notes detail the open and compact set consequences."
+- title: "Sets of Finite Perimeter and Geometric Variational Problems"
+  authors: ["F. Maggi"]
+  id: "10.1017/CBO9781139108133"
+  type: book
+  location: https://doi.org/10.1017/CBO9781139108133
+  relationship: other
+  note: "Cambridge, 2012, p. 120, item (i). Restriction of perimeter measure to the reduced boundary gives the Euclidean facet measure for PolytopeArea in 7.1, 7.2 and 12.1."
+- title: "On the Pólya conjecture for the Neumann problem in tiling sets"
+  authors: ["N. Filonov"]
+  id: "arXiv:2006.10663"
+  type: paper
+  location: https://arxiv.org/abs/2006.10663
+  relationship: other
+  note: "2020 preprint. Theorem 1.3 recalls the Dirichlet tiling theorem. Specialization to cubes gives CubePolya in 12.2."
+- title: "Spectral Theory of Partial Differential Equations"
+  authors: ["R. S. Laugesen"]
+  id: "https://publish.illinois.edu/rlaugesen/files/2023/07/595Lectures.pdf"
+  type: paper
+  location: https://publish.illinois.edu/rlaugesen/files/2023/07/595Lectures.pdf
+  relationship: other
+  note: "2021, Theorem 4.1 and pp. 43–44. The form expansion with the mass term subtracted supplies FormSpectrum for 1.1 and 1.2. Low-frequency projection on the test product supplies SpectralProjection in 12.2."
+- title: "Topics in Spectral Geometry"
+  authors: ["M. Levitin","D. Mangoubi","I. Polterovich"]
+  id: "10.1090/GSM/237"
+  type: book
+  location: https://doi.org/10.1090/GSM/237
+  relationship: other
+  note: "2023, Theorems 2.1.20 and 2.2.1(iii). SmoothEigenfunctions for 1.2 uses boundary regularity on the smooth bounded ellipsoids and C¹ extension."
+- title: "Mathematical Quantum Mechanics II"
+  authors: ["P. T. Nam"]
+  id: "https://www.math.lmu.de/~nam/LectureNotesMQM2020.pdf"
+  type: paper
+  location: https://www.math.lmu.de/~nam/LectureNotesMQM2020.pdf
+  relationship: other
+  note: "2020, Section 2.4, p. 21. The IMS product identity for 12.2 is used at differentiability points of the Lipschitz cutoffs."
+- title: "Heat Equation & Curvature Flow"
+  authors: ["A. Treibergs"]
+  id: "https://www.math.utah.edu/~treiberg/CurvFlowSlides.pdf"
+  type: paper
+  location: https://www.math.utah.edu/~treiberg/CurvFlowSlides.pdf
+  relationship: other
+  note: "2010, slides 28 and 31, first variations of arclength and area. FirstLength for 6.1 uses outward normal velocity and fixed area."
+- title: "Area and coarea"
+  authors: ["R. Jerrard"]
+  id: "https://www.math.utoronto.ca/rjerrard/1501/notes/week5-6.pdf"
+  type: paper
+  location: https://www.math.utoronto.ca/rjerrard/1501/notes/week5-6.pdf
+  relationship: other
+  note: "2013, Theorems 1 and 3. RadialLength and PolarFormula in 6.1 use the curve and planar Jacobians. SmoothCoarea in 7.1, 7.2, 12.1 and 13.2 uses compactly supported smooth functions."
+- title: "Differentiation of measures and covering theorems"
+  authors: ["R. Jerrard"]
+  id: "https://www.math.utoronto.ca/rjerrard/1501/notes/week3.pdf"
+  type: paper
+  location: https://www.math.utoronto.ca/rjerrard/1501/notes/week3.pdf
+  relationship: other
+  note: "Course notes dated September 23–27, year unstated. Section 1, Theorem 1. MeasureDifferentiation for 7.1, 7.2 and 12.1 uses differentiation in the Euclidean and maximum norms, with the local mean error estimate. CubeDifferentiation for 12.2 uses Lebesgue measure. The guide also gives the exact Mathlib results."
+related_formalizations:
+- id: https://github.com/TauCetiProject/TauCeti/tree/8da081f38942c3b2b4930ac863f772106d6ef9d8
+  relationship: builds-on
+  note: The analysis and manifold library supports the heat kernel construction used in the shape and profile estimates.
+- id: https://github.com/google-deepmind/formal-papers/tree/da9b15ab8c9721efc19d9b9763e6ece65ddc7db7
+  relationship: builds-on
+  note: The bounded-domain heat kernel uses the Riemannian heat library with an extended supersolution comparison. The present construction identifies the diagonal by minimality and trace.
+- id: https://github.com/david44hello/paper_anderson-quantum-diffusion-no-time-limit/tree/1d96bbc455373e3233e2e5838fe1a37364af9c8b
+  relationship: builds-on
+  note: The exponential density proof was adapted for signed heat approximation in Lemma 8.1.
+prover:
+  name: Lean
+  version: v4.37.1
+dependencies:
+- name: mathlib
+  version: v4.37.1
+artifacts:
+  lean_root: .
+  lean_toolchain: lean-toolchain
+  lakefile: lakefile.toml
+  lake_manifest: lake-manifest.json
+  challenge_module: RegistryChallenge
+  solution_module: RegistrySolution
+  comparator_config: comparator.json
+  verification_script: scripts/check.sh
+  readme: README.md
+  reading_guide: WHAT_TO_READ.md
+  claim_map: CLAIM_MAP.tsv
+  axiom_probe: PrintAxioms.lean
+  frozen_manifest: FROZEN_STATEMENTS_SHA256SUMS
+summary:
+  title: Dirichlet eigenvalue sums on ellipsoids, flow derivatives and high-energy shape optimization given spectral, heat and geometric inputs
+  abstract: Eight comparison statements cover nine main results of version 2, all given explicit outside hypotheses. In dimensions at least three Theorem 1.1 gives two exceptional-rank bounds for ellipsoids beating the unit ball. Theorem 1.2 gives a gain and a negative initial derivative at fixed regular energy for an ellipsoid chosen at each selected energy in a positive fraction of every sufficiently large band. Theorem 6.1 concerns a planar third harmonic and the tenth gap. In dimensions at least two Theorems 7.1 and 7.2 give a two-term expansion of the unit-volume supremum, convergence in measure up to translation to a ball for near-optimizers and a lower bound for nonempty finite families of profiles with diverging centers for orders from 19/20 inclusive to one exclusive. Theorem 12.1 gives two critical thresholds and an extension above the unrestricted threshold. Theorem 12.2 gives spreading estimates. At subcritical orders, for admissible sequences with R tending to infinity and normalized shortfall tending to zero, it bounds each weak-star limit of translated rescaled indicators almost everywhere in the unrestricted class and gives uniform local vanishing for rescaled stacks. Theorem 13.1 and Corollary 13.2 select blocks of improved eigenvalue ranks at large cutoffs, with a positive asymmetry threshold for comparison with the ball. The assumptions include separated ball modes, Bessel and Weyl laws, spectral and shape differentials, disk perturbation formulas, Riesz estimates, heat kernel and bridge identities, localization, measure differentiation and perimeter theory. The library derives the quantitative comparisons and the common surface coefficient from those inputs.
+status:
+  scope: The nine numbered results are conditional deductions. The hypotheses are mathematical inputs and no custom axiom is declared in the proof library. Let L(σ,d) be the semiclassical constant, V the volume and Σ the perimeter of the equal-volume ball. For nonnegative order and positive energy t the deficit in volume units is V minus the Riesz sum divided by L(σ,d)t^(d/2+σ). The unnormalized energy-one deficit at order σ is L(σ,d)V minus the Riesz sum at energy one. It occurs in the profile estimate and in the ratio with variational loss at a positive threshold. At order zero the count includes equality. At nonnegative orders the sharp ratio is the supremum over admissible domains at energy one of the Riesz sum divided by L(σ,d)V, and at volume R^d the shortfall is this ratio minus the individual quotient. The two classes are open sets of finite positive volume and the subclass of bounded stacks with convex sections almost everywhere along the fixed first axis. In Section 13 for positive ranks, positive finite volume and nonnegative order let P(j) = (j/(L(0,d)V))^(2/d), A(σ) = L(σ,d−1)/(4L(σ,d)) and q(j) = A(0)Σ/(V√P(j)). Asymmetry is the infimum of the volume of the symmetric difference with a translated equal-volume ball divided by V. The Section 7 inputs are the cited Means comparisons of deficit, trace loss, variational loss and count, the sphere area and two-term ball formulas, smooth coarea, concentration for sets of bounded perimeter, quantitative isoperimetry, the Aizenman–Lieb identity, the order-two profile bound in Shapes, the bounded-domain Brownian bridge, trace and minimality laws, vague compactness, differentiation of measures, the perimeter structure theorem with relative isoperimetry and the polytope facet formula. Propositions 5.1 and 5.2 are outside the formalization. For the Section 6 remark the library proves divergence on the unit ball in dimension at least two, for every cutoff above the first eigenvalue. The series includes the terms with eigenvalue strictly above that cutoff. It assumes normalized ball modes in spectral order, the Rellich identity, a constant ground-state normal derivative and a subsequence of modes with radial derivatives proportional to a fixed normalized angular factor. The library leaves the construction of these separated modes and the other assertions of the remark to the paper. It also proves supporting estimates for Lemmas 8.1 and 8.2, a corrected cell version of Lemma 9.1, a joining estimate for Lemma 9.2, the local and separated profile estimates used in Propositions 10.1 and 11.1 and the compactness step of Lemma 11.2. These supporting estimates are outside the comparison. The proof uses infima of cube costs with an explicit error term. It makes no claim that this formula agrees with the successive limits of Section 9. The unnumbered stack equivalence following Theorem 12.2 is outside this formalization.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+automation:
+  methods:
+  - method: agent
+    models: [Gemini, ChatGPT]
+    tool_setup: "Gemini and ChatGPT wrote the Lean files."
+fidelity:
+  divergences: The Dirichlet min–max principle and variational loss use smooth compactly supported tests. The initial flow rate is a fixed-energy shape derivative with prescribed outward normal velocity. Theorem 1.2 uses one-sided energy bands and insertion. The disk uses normalized Fourier data in Berger’s second variation. In Section 7 the common coefficient is obtained from infima of single-cell costs with a decaying correction. Theorem 12.2 uses sequential cuts and transverse translates with pairwise intersections of measure zero for stacks. Propositions 5.1 and 5.2 and the supporting results are outside the comparison.
+review:
+  status: agent-reviewed
+  reviewers: [Claude]
+  notes: "Claude compared each Lean statement in this entry with the paper. Lean's kernel and lake comparator checked the proofs."
+alignment:
+  namespace: DrumShape
+  statements:
+  - source: "Theorem 1.1. For d ≥ 3 let B have radius one and stretch its first axis by exp(t) while scaling all other axes by exp(−t/(d−1)). Given the separated basis, harmonic and Bessel laws, Rellich identities, form spectral theorem and leading Weyl asymptotic, there are positive dimensional a, c, C such that for all sufficiently large integers N the sum through rank n decreases by at least c times the nth ball eigenvalue divided by N at t = a/N, apart from at most C N^(2/d) ranks in [1,N]. For each 0 < ε < 1 there are positive a and c depending on d and ε such that at t = a N^(−2/d) the gain is at least c N^(1−2/d) apart from at most εN ranks in [N,2N] for all sufficiently large integers N."
+    lean: DrumShape.theorem_1_1
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 1.2. For d ≥ 3 use the same ball and deformation. Given separated modes, Bessel bounds, Rellich identities, the form spectral theorem, orthonormal ambient C¹ trials on every diagonal ellipsoid, vanishing on its boundary with the indexed eigenvalue energies, the Weyl remainder and the axial shape differential with curvature linearization, there are positive dimensional c and C such that every sufficiently large [L,2L] has a measurable subset of length at least cL. At each of its energies some 0 < t ≤ C/√L makes the energy regular for both domains, raises the order-one Riesz sum by at least c L^(d/2−1) and gives initial flow derivative at fixed energy at most −c L^(d/2−1). A single t works on a measurable subset of length at least cL/log L."
+    lean: DrumShape.theorem_1_2
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 6.1. In dimension two assume polar integration and length, Bonnesen’s inequality, first variation of length, the Bessel laws and disk spectrum, Berger’s branch formulas and the circular shape differential with curvature linearization. The polar radius (1+t cos(3θ))/√(1+t²/2) gives area π for abs(t) < 1 and analytic boundary of positive curvature for small abs(t). The first ten eigenvalues sum to the unit disk sum plus C t² + O(t³), with C < −81. For 0 < γ ≤ 1 and any fixed energy strictly in the tenth disk gap, including 50, all sufficiently small nonzero t give a strictly larger Riesz sum and negative initial flow derivative. This energy remains in the tenth gap along every smooth convex area-preserving curve shortening flow in the statement."
+    lean: DrumShape.theorem_6_1
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorems 7.1 and 7.2. For d ≥ 2 and 19/20 ≤ γ < 1, given the analytic and geometric inputs for Section 7 listed in the scope, there exists 0 < s ≤ L(γ,d−1)/4. At large E the supremum of the Riesz sum over unit-volume open sets is L(γ,d) E^(d/2+γ) minus s times the unit-volume ball perimeter times E^(d/2+γ−1/2), up to little-o of this last power. A family within little-o of that power from the supremum converges in measure to a ball modulo translations. For R tending to infinity and open sets of volume O(R^d), the lower limit of the unnormalized energy-one deficit times R^(1−d) is at least s times the sum of the perimeters of any fixed nonempty finite family of measurable local limits in measure after rescaling by 1/R and translating with pairwise diverging centers. The same s is a limit of infima of corrected cell costs."
+    lean: DrumShape.theorem_7_1_and_7_2
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 12.1. For d ≥ 2, given the Section 7 inputs with ball asymptotics for every positive order, the leading ball law and the Means bound at and above order one, the sharp ratio at nonnegative order is one precisely from a critical order in [0,19/20) onward in each of two classes. For every order strictly above the unrestricted threshold, the expansion, convergence and profile estimates hold in the unrestricted class. For each class with positive threshold the infimum of the unnormalized energy-one deficit at that threshold divided by the variational loss at time one is zero."
+    lean: DrumShape.theorem_12_1
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 12.2. For d ≥ 2, σ ≥ 0, a > 0 assume the leading ball law, cube differentiation, spectral projections, IMS localization, spectral layers, order lift, cube tiling bound and the Means transverse shift estimate. At volume R^d with R ≥ 8 rescale the domain by 1/R to F. Write C for the class ratio and e for its shortfall. For all cubes Q of side 2a in arbitrary orientation, C times the volume of F in Q is at most the cube volume plus e + K R^(−2/3) in the unrestricted class. For stacks, C−1 times the volume of F in any ball of radius a is at most e + K R^(−2/3). K depends only on d, σ, a. Below the relevant threshold, if R tends to infinity and e tends to zero, translated indicators have every weak-star limit bounded by 1/C < 1 almost everywhere in the unrestricted case. For stacks these local volumes vanish uniformly in the center."
+    lean: DrumShape.theorem_12_2
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 13.1. For d ≥ 2 and 0 < ε < 1/2 assume sphere area, the record and discrete estimates of Means and the Shapes order-two asymptotic. For all sufficiently large real N depending only on d and ε, each open set of positive finite volume has at least ε²N/2³⁰ ranks j in [ε²N/2²¹,N] in disjoint blocks of length at least c(d,ε) N^(1−1/d), c(d,ε) > 0. The eigenvalue exceeds the Weyl prediction at rank j(1+(1−ε)q(j)). Between the predictions at j and this shifted rank, endpoints included, the Riesz sum is strictly below the discrete Weyl sum for all nonnegative orders. For orders σ from zero to one the deficit in volume units at energy t is at least (ε/8) A(σ) Σ/√t."
+    lean: DrumShape.theorem_13_1
+    module: RegistryChallenge
+    status: proved
+  - source: "Corollary 13.2. For d ≥ 2 assume sphere area, the record and discrete estimates of Means, its loss bounds, unit-volume ball counting, coarea, concentration, quantitative isoperimetry and the Shapes order-two profile bound. There is a dimensional c > 0 such that for 0 < δ ≤ 2 and sufficiently large real N depending on d, δ, each open set of positive finite volume and normalized asymmetry at least δ has at least cδ⁴N ranks j through N at which its eigenvalue exceeds the equal-volume ball eigenvalue at rank j + floor(cδ² j^(1−1/d)). They occur in disjoint blocks of length at least b(d,δ) N^(1−1/d) for some b(d,δ) > 0."
+    lean: DrumShape.corollary_13_2
+    module: RegistryChallenge
+    status: proved

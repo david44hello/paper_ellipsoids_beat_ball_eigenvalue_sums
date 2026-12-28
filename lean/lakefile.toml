@@ -1,0 +1,40 @@
+# Copyright (C) Dave Goel 2026--now. See LICENSE.
+name = "DrumShape"
+defaultTargets = ["DrumShape", "RegistrySolution"]
+platformIndependent = true
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "v4.37.1"
+
+[[lean_lib]]
+name = "TauCeti"
+srcDir = "third_party"
+globs = ["TauCeti.*"]
+
+[[lean_lib]]
+name = "PaperLib"
+srcDir = "third_party"
+globs = ["PaperLib.*"]
+leanOptions = { autoImplicit = false, relaxedAutoImplicit = false, maxSynthPendingDepth = 3 }
+
+[[lean_lib]]
+name = "HeatDomain"
+globs = ["HeatDomain.+"]
+leanOptions = { autoImplicit = false }
+
+[[lean_lib]]
+name = "Drum"
+
+[[lean_lib]]
+name = "DrumShape"
+leanOptions = { autoImplicit = false }
+
+[[lean_lib]]
+name = "RegistryChallenge"
+leanOptions = { autoImplicit = false }
+
+[[lean_lib]]
+name = "RegistrySolution"
+leanOptions = { autoImplicit = false }
