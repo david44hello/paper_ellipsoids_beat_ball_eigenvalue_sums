@@ -1,0 +1,20 @@
+{
+  "challenge_module": "RegistryChallenge",
+  "solution_module": "RegistrySolution",
+  "definition_names": [],
+  "theorem_names": [
+    "DrumShape.theorem_1_1",
+    "DrumShape.theorem_1_2",
+    "DrumShape.theorem_6_1",
+    "DrumShape.theorem_7_1_and_7_2",
+    "DrumShape.theorem_12_1",
+    "DrumShape.theorem_12_2",
+    "DrumShape.theorem_13_1",
+    "DrumShape.corollary_13_2"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}
